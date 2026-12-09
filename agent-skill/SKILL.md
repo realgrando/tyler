@@ -148,3 +148,8 @@ O usuário **NÃO precisa pedir manualmente para spawnar um subagente**. Quando 
 
 ## VOZ OFFLINE NO LINUX — WHISPER LOCAL (MARK IX)
 - **Captura & Transcrição Local (`scripts/memo` + `scripts/ouvir`):** gravação de áudio via PipeWire (`pw-record`) + conversão `ffmpeg` 16 kHz mono + transcrição offline em português usando `whisper.cpp` (`ggml-base.bin`), sem enviar áudios pessoais para nuvem de terceiros.
+
+---
+
+## KERNEL DETERMINÍSTICO UNIFICADO — TYLER-CORE (MARK X)
+- **Espinha Dorsal Determinística (`bin/tyler-core` -> `core/cli.py`):** unifica todo o ciclo de vida operacional em subcomandos atômicos (`boot`, `status`, `ingest`, `shutdown`, `debrief`, `weather-sync`, `note create/update/validate`, `handover`), centralizando persistência em SQLite WAL, validação de integridade, integrações e telemetria.
