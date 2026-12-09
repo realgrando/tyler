@@ -115,3 +115,8 @@ O usuário **NÃO precisa pedir manualmente para spawnar um subagente**. Quando 
 
 ## BIOMETEOROLOGIA AUTOMÁTICA (MARK III)
 - **Coleta Exógena (`scripts/weather_collector.py`):** consulta a API Open-Meteo (sem chave paga) usando `TYLER_LAT`, `TYLER_LON` e `TYLER_TIMEZONE` e injeta automaticamente `env_weather`, `env_temp_min`, `env_temp_max`, `env_humidity_avg`, `env_pressure_delta`, `env_aqi_pollen` e `env_daylight_h` no frontmatter da Daily.
+
+---
+
+## MOTOR DE BI & TELEMETRIA ESTATÍSTICA (MARK IV)
+- **Motor Analítico (`scripts/daily_telemetry.py` + `sops/sop_05_telemetry_bi.md`):** calcula correlações de Pearson (`T0`, `Lag-1`, `Lag-2`), janela causal de 72h, deltas percentuais, projeção de 48h e gráficos ASCII direto no terminal.

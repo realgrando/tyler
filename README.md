@@ -1,39 +1,51 @@
-# T.Y.L.E.R — MARK III
+# T.Y.L.E.R — MARK IV
 
-> Biometeorologia automática via Open-Meteo injetando variáveis ambientais direto na Daily.
+> Motor próprio de BI e análise estatística no terminal cruzando sono, treino, tela, clima e foco.
 
-`branch: mark-3` · [main](https://github.com/realgrando/tyler) · [← mark-2](https://github.com/realgrando/tyler/tree/mark-2) · **mark-3** · [mark-4 →](https://github.com/realgrando/tyler/tree/mark-4) · [MIT](LICENSE)
+`branch: mark-4` · [main](https://github.com/realgrando/tyler) · [← mark-3](https://github.com/realgrando/tyler/tree/mark-3) · **mark-4** · [mark-5 →](https://github.com/realgrando/tyler/tree/mark-5) · [MIT](LICENSE)
 
 ---
 
-## O que mudou (MARK III)
+## O que mudou (MARK IV)
 
-Se a meta iniciada no **MARK II** era coletar o máximo possível de sinais reais para descobrir o que derruba ou eleva energia, sono e foco, faltava uma camada invisível mas pesada: o **ambiente físico**. Variação brusca de pressão atmosférica, umidade seca, amplitude térmica e horas de luz solar mexem diretamente em letargia, pele, rinite e disposição — e preencher isso na mão todo dia seria inviável. No **MARK III** o Tyler ganhou coleta automática de biometeorologia rodando via Open-Meteo (sem API key) e escrevendo os 7 campos `env_*` direto no frontmatter da Daily.
+Acumular 80+ variáveis por dia só vale a pena se o sistema devolve clareza real em cima delas. No **MARK IV** nasceu o **motor de BI do Tyler**: em vez de pedir para a LLM "dar uma olhada nos últimos dias" e inventar conclusões vagas, um motor determinístico em Python processa toda a série histórica das Dailies, calcula correlações estatísticas reais (incluindo efeito atrasado de 1 e 2 dias), detecta padrões de queda na janela de 72h e entrega gráficos ASCII + diagnósticos objetivos direto no terminal.
 
 ---
 
 ## O que entra nesta versão
 
-- **Coletor Biometeorológico (`scripts/weather_collector.py`):**
-  - Consulta previsão e histórico de 24h via Open-Meteo + qualidade do ar (`european_aqi`), configurável via `TYLER_LAT`, `TYLER_LON` e `TYLER_TIMEZONE`.
-  - Traduz código WMO + razão de insolação (`sunshine / daylight`) para o enum limpo (`sun | cloudy | rain | storm | fog`).
-  - Calcula `env_pressure_delta` (variação barométrica em hPa nas últimas 24h), `env_humidity_avg`, `env_temp_min`, `env_temp_max`, `env_aqi_pollen` e `env_daylight_h`.
-  - Injeta os valores direto no YAML da Daily ativa com `--inject <caminho_da_daily.md>` ou devolve JSON limpo com `--json`.
+```mermaid
+flowchart LR
+    D["Dailies YAML + SQLite"] --> BI["daily_telemetry.py"]
+    BI --> CORR["Pearson (T0 · Lag-1 · Lag-2)"]
+    BI --> CTX["Janela Causal 72h & Tendências"]
+    BI --> PROJ["Projeção 48h (Alavancas Acionáveis)"]
+    BI --> CHART["Gráficos ASCII no Terminal"]
+    SOP["sop_05_telemetry_bi.md"] --> A["Debrief em Linguagem Humana"]
+    CORR --> A
+    CTX --> A
+    PROJ --> A
+```
+
+- **Motor Estatístico (`scripts/daily_telemetry.py`):**
+  - Calcula correlações de **Pearson** em `T0` (mesmo dia), `Lag-1` (efeito no dia seguinte) e `Lag-2`, filtrando alavancas acionáveis reais (sono, tempo de tela, treino, hábitos, clima) contra resultados (deep work, energia, clareza, nota do dia).
+  - **Janela Causal 72h (`context_72h`):** analisa dívida acumulada de sono, picos de estresse e quedas de disciplina nos últimos 3 dias para contextualizar o estado atual.
+  - **Gráficos ASCII & Projeção 48h (`--ascii`, `--insights-json`, `--project-48h`):** renderiza curvas recentes direto no terminal e gera JSON estruturado para o fechamento noturno.
+- **Protocolo de Tradução (`agent-skill/sops/sop_05_telemetry_bi.md`):** instrui o agente a traduzir os achados matemáticos em leitura clínica e direta — sem jogar jargão estatístico cru no chat.
 
 ---
 
 ## Setup Local
 
 ```bash
-git clone -b mark-3 https://github.com/realgrando/tyler.git
-export TYLER_LAT="-23.5505"
-export TYLER_LON="-46.6333"
-python3 scripts/weather_collector.py --json
-python3 scripts/weather_collector.py --inject "/caminho/para/Daily.md"
+git clone -b mark-4 https://github.com/realgrando/tyler.git
+export TYLER_VAULT_PATH="$HOME/Documents/Obsidian Vault"
+python3 scripts/daily_telemetry.py --insights-json
+python3 scripts/daily_telemetry.py --project-48h --json
 ```
 
 ---
 
 ## Próximos Passos
 
-Com a base de dados estruturada (MARK II) e as variáveis ambientais entrando sozinhas todo dia (MARK III), o cofre finalmente deixa de ser só arquivo de registro e acumula massa crítica real. O próximo salto no **MARK IV** é construir o motor de **BI e correlações estatísticas** no terminal para parar de analisar a própria rotina no achismo e deixar a matemática mostrar o que realmente puxa performance ou gera queda.
+Construindo o motor de BI já começa a ficar nítida uma ideia maior: essa inteligência analítica não precisa ficar presa para sempre ao Obsidian — ela já nasce estruturada para um dia operar desacoplada como parte de um sistema bem maior. No curto prazo, porém, faltava enxergar não só os números diários, mas a **saúde viva dos projetos, metas e estudos espalhados pelo cofre** — o que puxa o **MARK V**, dando um sensor térmico para detectar estagnação automaticamente.
