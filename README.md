@@ -2,7 +2,7 @@
 
 > Banco de dados local (SQLite WAL), Schema de Realidade com 80+ variáveis, Indexador Profundo e Auditoria Zero-Chute.
 
-`branch: mark-2` · [main](https://github.com/realgrando/tyler) · [← mark-1](https://github.com/realgrando/tyler/tree/mark-1) · **mark-2** · [mark-3 →](https://github.com/realgrando/tyler/tree/mark-3) · [MIT](LICENSE)
+`branch: mark-2` · `28/10/2026` · [main](https://github.com/realgrando/tyler) · [← mark-1](https://github.com/realgrando/tyler/tree/mark-1) · **mark-2** · [mark-3 →](https://github.com/realgrando/tyler/tree/mark-3) · [MIT](LICENSE)
 
 ---
 
