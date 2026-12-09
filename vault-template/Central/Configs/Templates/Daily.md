@@ -242,7 +242,7 @@ if (studyList) dv.span(`**Studying:** ${studyList}<br>`);
 if (proList) dv.span(`**Projects:** ${proList}<br>`);
 
 // Linha 3: Bio
-dv.span(`**Train:** ${trunc(trainTxt, 25)} > **Next:** ${trunc(nextTrainTxt, 25)}<br>`);
+dv.span(`**Workout:** ${trunc(trainTxt, 25)} > **Next:** ${trunc(nextTrainTxt, 25)}<br>`);
 dv.span(`**Diet:** ${dietTxt}`);
 dv.span("<br><br>");
 // ============================================================
