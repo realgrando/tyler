@@ -2,7 +2,7 @@
 
 > Agente de IA pessoal para operar rotina, projetos, estudos e conhecimento no dia a dia.
 
-`branch: mark-1` · [main](https://github.com/realgrando/tyler) · **mark-1** · *mark-2 (em breve)* · [MIT](LICENSE)
+`branch: mark-1` · [main](https://github.com/realgrando/tyler) · **mark-1** · [MIT](LICENSE)
 
 ---
 
