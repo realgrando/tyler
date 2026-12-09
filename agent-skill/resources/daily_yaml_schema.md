@@ -15,12 +15,11 @@ Para erradicar a "Alucinação por Omissão Positiva" (assumir falsos positivos 
 
 - **CAMADA 1 (Auto-Fill Livre & Sessão Ativa):**
   - Metadados estruturais automáticos (`class`, `tags`, `date`, `day_of_week`, `season`, `day_type`).
-  - Telemetria meteorológica da API Open-Meteo (`env_*`).
   - Frentes objetivas executadas e auditadas diretamente na sessão ativa com o Agente (`exec_focus_areas`, `exec_work_mode`, `poly_domains`, `poly_modalities`, `poly_mode`, `poly_depth`, `ctx_entities`, logs de contexto `ctx_*`).
 
 - **CAMADA 2 (Escuta Estritamente Literal durante o dia):**
   - Dados objetivos de sono (`bio_bed_time`, `bio_wake_time`, `bio_sleep_hours`, `bio_sleep_quality` se declarado), treino (`bio_training_*`), alimentação/cafeína/fármacos (`bio_caffeine_doses`, `bio_meds_taken`, `bio_last_meal_time`) e hábitos binários (`h_*`).
-  - **INVARIANTE CRÍTICA:** Agente SÓ pode preencher um campo da Camada 2 se o Usuário declarar o fato **EXPLICITAMENTE** (ex: *"tomei a cetirizina"*, *"fiz minha oração matinal"*, *"bati a meta de água"*). É expressamente PROIBIDO deduzir `h_spiritual_anchor: true` só porque o Usuário fez reflexão espiritual, deduzir `bio_meds_taken` só porque consta no ciclo ativo, ou deduzir `h_clean_diet: true` por causa de uma refeição saudável isolada. Se não foi dito explicitamente, o campo PERMANECE `null` para ser auditado no questionário noturno.
+  - **INVARIANTE CRÍTICA:** Agente SÓ pode preencher um campo da Camada 2 se o Usuário declarar o fato **EXPLICITAMENTE** (ex: *"tomei a vitamina D"*, *"fiz minha meditação matinal"*, *"bati a meta de água"*). É expressamente PROIBIDO deduzir `h_spiritual_anchor: true` só porque o Usuário fez reflexão filosófica, deduzir `bio_meds_taken` só porque consta no ciclo ativo, ou deduzir `h_clean_diet: true` por causa de uma refeição saudável isolada. Se não foi dito explicitamente, o campo PERMANECE `null` para ser auditado no questionário noturno.
   - **Desambiguação de Cafeína vs. Alimentação:** *"Café da manhã"* refere-se à refeição matinal (comida/nutrição) e NÃO computa em `bio_caffeine_doses`. O campo `bio_caffeine_doses` é restrito a estimulantes declarados literalmente (expresso, energético, Monster/RedBull, pílula de cafeína).
 
 - **CAMADA 3 (Exclusivo da Declaração Direta / Áudio de Fechamento Noturno):**
@@ -41,7 +40,7 @@ Para erradicar a "Alucinação por Omissão Positiva" (assumir falsos positivos 
 - **Métricas de Qualidade, Capacidade e Valência Positiva:** Escala estrita de **1 a 5** (1 = péssimo / mínimo / crítico; 3 = médio / neutro; 5 = excelente / ápice / dia de ouro).
 - **Métricas de Atrito, Sintoma e Carga Negativa:** Escala estrita de **0 a 5** (0 = ausência total / paz / zero sintoma; 1 = leve; 5 = severo / agudo / bloqueio total).
 - **Campos Booleanos:** `true` ou `false`.
-- **Campos Ambientais (`env_`):** 100% automatizados via API meteorológica (Open-Meteo).
+- **Campos Ambientais (`env_`):** opcionais no MARK I (preenchimento manual quando relevante; automação prevista para versões seguintes).
 
 - **Diretriz de Calibração Realista & Parcimônia nas Escalas (0 a 5):**
   - **Linha de Base Sóbria (Nota 3 como Padrão Funcional):** A nota 3 representa um dia normal, estável e produtivo dentro da média humana (trabalhou bem, apoiou-se em IA sem dominar tudo sozinho, cumpriu obrigações com competência funcional).
@@ -61,13 +60,13 @@ Para erradicar a "Alucinação por Omissão Positiva" (assumir falsos positivos 
 ---
 
 **1. AMBIENTE & EXÓGENO (`env_`)**
-- `env_weather: sun | cloudy | rain | storm | fog` (Enum: Condição climática via API).
-- `env_temp_min: Float` (Graus Celsius: Temperatura mínima do dia via API).
-- `env_temp_max: Float` (Graus Celsius: Temperatura máxima do dia via API. Delta térmico prevê rinite).
-- `env_humidity_avg: Integer` (0-100%: Umidade relativa média. Quedas <45% afetam barreira da pele).
-- `env_pressure_delta: Float` (hPa: Variação barométrica em 24h. Quedas bruscas prevêem letargia/enxaqueca).
-- `env_aqi_pollen: Integer` (Índice de alérgenos/qualidade do ar via API).
-- `env_daylight_h: Float` (Horas de luz solar entre nascer e pôr do sol via API).
+- `env_weather: sun | cloudy | rain | storm | fog` (Enum: Condição climática do dia).
+- `env_temp_min: Float` (Graus Celsius: Temperatura mínima do dia).
+- `env_temp_max: Float` (Graus Celsius: Temperatura máxima do dia).
+- `env_humidity_avg: Integer` (0-100%: Umidade relativa média).
+- `env_pressure_delta: Float` (hPa: Variação barométrica em 24h).
+- `env_aqi_pollen: Integer` (Índice de qualidade do ar / alérgenos).
+- `env_daylight_h: Float` (Horas de luz solar entre nascer e pôr do sol).
 - `env_work_alone: Boolean` (True = Trabalhou isolado no QG; False = Presença de outras pessoas/calls).
 - `env_social_exposure: 0-5` (Integer: 0 = Zero contato externo; 2 = Saída rápida/família; 5 = Multidão/ambiente ruidoso/evento).
 
@@ -92,7 +91,7 @@ Para erradicar a "Alucinação por Omissão Positiva" (assumir falsos positivos 
 - `bio_caffeine_doses: Integer` (Número exato de expressos, energéticos ou doses de cafeína ingeridas. INVARIANTE: 'café da manhã' refere-se à refeição matinal alimentar e NUNCA conta como cafeína; registrar apenas mediante menção explícita a estimulantes).
 - `bio_late_caffeine: Boolean` (True = Café ingerido após as 14:00; False = Zero cafeína tardia).
 - `bio_alcohol: Boolean` (True = Consumo de álcool no dia).
-- `bio_meds_taken: Array` (Lista genérica de fármacos do ciclo ativo: `[cetirizina_10mg, hidratante_barreira, suplemento_vit_d]`).
+- `bio_meds_taken: Array` (Lista genérica de suplementos ou fármacos do ciclo ativo: `[suplemento_vit_d, omega_3, magnesio]`).
 
 ---
 
@@ -127,7 +126,7 @@ Para erradicar a "Alucinação por Omissão Positiva" (assumir falsos positivos 
 - `cog_mood: 1-5` (Integer: Valência emocional pura. 1 = Muito negativo/sombrio; 3 = Neutro; 5 = Pleno/positivo).
 - `cog_energy: 1-5` (Integer: Ativação somática. 1 = Bateria física esgotada; 3 = Disposto; 5 = Vitalidade máxima).
 - `cog_drive: 1-5` (Integer: Dopamina tônica basal / Vontade de agir. 1 = Apático; 3 = Cumpridor; 5 = Sangue no olho).
-- `cog_drive_source: mastery | reward | validation | duty` (Enum: Combustível dominante da motivação).
+- `cog_drive_source: bingeery | reward | validation | duty` (Enum: Combustível dominante da motivação).
 - `cog_competence: 1-5` (Integer: Autoeficácia técnica / capacidade percebida de resolver qualquer problema de engenharia. 1 = Incapaz/travado; 3 = Competente na média; 5 = Domínio técnico magistral).
 - `cog_confidence: 1-5` (Integer: Postura / segurança de leão. 1 = Insegurança aguda/síndrome do impostor; 3 = Estável; 5 = Confiança inabalável, alta agência e postura de leão).
 - `cog_clarity: 1-5` (Integer: 1 = Brain fog/lentidão mental; 3 = Funcional; 5 = Raciocínio nítido e veloz).
@@ -155,7 +154,7 @@ Para erradicar a "Alucinação por Omissão Positiva" (assumir falsos positivos 
 - `h_wind_down: Boolean` (True = Desconexão de telas de trabalho e código 45 min antes de dormir).
 - `bh_cheap_dopamine: 0-5` (Integer: 0 = Zero; 1 = Leve escape; 5 = Alto consumo de feeds, Reels ou vídeos rápidos).
 - `bh_shiny_object: Boolean` (True = Abandonou a prioridade do dia para seguir impulso passageiro).
-- `bh_temperance_breach: Array` (Taxonomia aberta: lista vazia `[]` se íntegro, ou: `[porn, mast, ego_scrolling, junk_food, anger_spike, late_screen, avoidance_loop]`).
+- `bh_temperance_breach: Array` (Taxonomia aberta: lista vazia `[]` se íntegro, ou: `[doomscrolling, binge, ego_scrolling, junk_food, anger_spike, late_screen, avoidance_loop]`).
 
 ---
 
@@ -203,6 +202,6 @@ Quando o Usuário responder ao áudio/texto noturno, utilize este dicionário de
 | "Horário da última refeição?" | `bio_last_meal_time` | String (`"HH:MM"`) |
 | "Dieta limpa, água e creatina batidas?" | `h_clean_diet`, `h_water_goal`, `h_creatine` | Boolean (`true` \| `false`) |
 | "Caiu em Reels / feeds / dopamina barata (0 a 5)?" | `bh_cheap_dopamine` | Integer (0 a 5) |
-| "Houve quebra de pureza / temperança?" | `bh_temperance_breach` | Array (`[]` se íntegro, ou `[porn, mast, ego_scrolling, junk_food, anger_spike, late_screen, avoidance_loop]`) |
+| "Houve quebra de pureza / temperança?" | `bh_temperance_breach` | Array (`[]` se íntegro, ou `[doomscrolling, binge, ego_scrolling, junk_food, anger_spike, late_screen, avoidance_loop]`) |
 | "Teve despertares ou quebras de sono no meio da noite?" | `bio_sleep_interruptions` | Integer (Contagem de despertares) |
 | "Horário previsto para apagar hoje?" | `bio_bed_time` | String (`"HH:MM"`) |
