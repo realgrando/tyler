@@ -8,15 +8,15 @@
 
 ## A Ideia
 
-Sou viciado em organização. Passei anos construindo sistemas complexos no Notion que tentavam cobrir minha vida de ponta a ponta — até aprender na marra que sistemas complexos demais não geram eficácia, apenas ruído e falsa sensação de produtividade.
+Sou um viciado em organização. Usei por anos sistemas complexos no Notion que cobriam minha vida de ponta a ponta — até que, como um bom viciado, fui evoluindo e entendendo que sistemas complexos não geram eficácia, apenas ruído e falsa organização e produtividade.
 
-Um dia migrei para o Obsidian e centralizei tudo lá: notas simples, só escrever e conectar uma ideia na outra. Com o tempo fui evoluindo na escrita, passei de **3.000 notas** e montei um grafo alienígena com um sistema completo ao redor — dessa vez focado em eficácia real. Durante anos usei esse Segundo Cérebro de forma totalmente manual, apoiado por alguns plugins e facilitadores.
+Um dia migrei para o Obsidian e centralizei literalmente tudo lá: estudos, rotina, projetos profissionais, notas pessoais, escritos do dia e até aquele *escrever por escrever* só para tirar coisas da mente. Notas simples, onde eu só precisava escrever e conectar uma nota na outra — até eu me tornar um ótimo escritor, passar de **3.000 notas** e montar um grafo alienígena. Nesse meio tempo fui construindo um sistema completo, dessa vez focado em eficácia, para centralizar minha vida ali.
 
-A virada de mesa veio com a IA. Fui bem cauteloso para decidir usar do jeito certo: não para pensar no meu lugar, mas para assumir o **trabalho sujo e burocrático**. Assistindo *Iron Man*, decidi construir meu próprio assistente estilo Jarvis. Sei que ainda estamos longe de um Jarvis de verdade, mas a IA já consegue organizar notas, gerar resumos, analisar dados do dia a dia e — o melhor de tudo — **automatizar todo o processo manual diário** de metas, diários, criação de templates e manutenção do Vault.
+Uso o Obsidian como meu Segundo Cérebro há alguns anos, totalmente manual, com alguns plugins e facilitadores — mas nada perto da virada completa na mesa que a IA causou. Fui bem cauteloso para decidir finalmente usar IA da forma certa, botando pra fazer o trabalho sujo e burocrático pra mim.
 
-Foi assim que nasceu o **Tyler** *(não é o Durden)* — hoje ele executa toda essa engrenagem por mim e me economiza fácil **umas 2 horas por dia no pior cenário**.
+Então, assistindo *Iron Man*, decidi que queria ter um assistente como o Jarvis. Claro que não teremos um Jarvis tão cedo nesse mundo, mas a IA já podia me ajudar a organizar notas, escrever resumos, analisar alguns dados e — o melhor de tudo — **automatizar todo o processo manual diário** que eu tinha com metas, criação de templates e manutenção no meu Vault. Foi aí que nasceu o **Tyler** *(não é o Durden)*, minha belezinha que faz tudo por mim e me economiza umas **2h por dia** no pior dos cenários.
 
-No **MARK I**, o foco é a base pura: uma **Skill modular em Markdown** acoplada a uma estrutura **Obsidian AI-First**, permitindo que o agente opere o cofre inteiro de ponta a ponta diretamente no sistema de arquivos.
+No **MARK I**, o foco é exatamente essa base: uma **Skill modular em Markdown** plugada em um **Obsidian AI-First**, dando ao agente controle real para operar o cofre inteiro direto no sistema de arquivos.
 
 ---
 
