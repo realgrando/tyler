@@ -2,7 +2,7 @@
 
 > Interface por voz 100% offline no Linux usando PipeWire e `whisper.cpp` local para alimentar o Tyler sem teclado.
 
-`branch: mark-9` · [main](https://github.com/realgrando/tyler) · [← mark-8](https://github.com/realgrando/tyler/tree/mark-8) · **mark-9** · [mark-10 →](https://github.com/realgrando/tyler/tree/mark-10) · [MIT](LICENSE)
+`branch: mark-9` · `29/10/2026` · [main](https://github.com/realgrando/tyler) · [← mark-8](https://github.com/realgrando/tyler/tree/mark-8) · **mark-9** · [mark-10 →](https://github.com/realgrando/tyler/tree/mark-10) · [MIT](LICENSE)
 
 ---
 
