@@ -102,3 +102,11 @@ O usuário **NÃO precisa pedir manualmente para spawnar um subagente**. Quando 
    - Conclua as respostas com clareza, empatia e objetividade, utilizando um **Card Visual Elegante** contendo: Nome da ação/nota com link `file://`, Localização limpa, Área, Resumo em 2-4 tópicos e o Próximo passo lógico sugerido.
 5. **Calibração Realista & Anti-Inflação de Métricas:**
    - Nas avaliações numéricas da Daily (0 a 5), seja sóbrio e fiel à realidade. Mantenha a linha de base em 2 a 3 (funcional/médio). Notas 4 ou 5 são reservadas **exclusivamente** para quando o usuário declarar ênfase explícita de alto rendimento.
+
+---
+
+## CAMADA DE DADOS & INDEXAÇÃO (MARK II)
+- **Schema de Realidade (`resources/daily_yaml_schema.md`):** 80+ variáveis tipadas em 7 domínios sob a Lei da Humildade Epistêmica (3 camadas anti-alucinação).
+- **Indexação Profunda (`scripts/vault_deep_indexer.py`):** indexa milhares de notas Markdown em SQLite para consultas rápidas sem varrer o disco nota por nota.
+- **Memória Transacional SQLite WAL (`core/db.py`):** persiste eventos cronológicos, handovers e estado estruturado em `state/tyler_memory.db`.
+- **Auditoria de Telemetria (`scripts/telemetry_auditor.py` + `core/schema_loader.py`):** valida frontmatter, coerência de escalas e campos pendentes.
