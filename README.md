@@ -25,7 +25,7 @@ No **MARK I**, o foco é exatamente essa base: uma **Skill modular em Markdown**
 ### Terminal + Obsidian ao vivo
 *Terminal aberto de um lado, Obsidian do outro — comando natural no chat, nota criada ou atualizada no Vault em tempo real.*
 
-![Tyler MARK I operando o Obsidian ao vivo pelo terminal](assets/mark-1/demo-live-terminal-obsidian.gif)
+![Tyler MARK I operando o Obsidian ao vivo pelo terminal](assets/mark-1/demo-terminal-obsidian.gif)
 
 ### Estrutura do Obsidian AI-First
 *Árvore de diretórios e classes tipadas pensadas para leitura e escrita autônoma pelo agente.*
