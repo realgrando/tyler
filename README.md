@@ -10,7 +10,7 @@
 
 Sou um viciado em organização. Usei por anos sistemas complexos no Notion que cobriam minha vida de ponta a ponta — fui evoluindo e entendendo que sistemas complexos não geram eficácia, apenas ruído e falsa organização e produtividade.
 
-Até que, como um bom viciado, não parei por ai e continuei, migrei para o Obsidian e centralizei literalmente tudo lá: estudos, rotina, projetos profissionais, notas pessoais, escritos do dia e pensamentos soltos só para tirar coisas da mente. Notas simples, onde eu só precisava escrever e conectar uma nota na outra — até eu me tornar um ótimo escritor (a escrita me salvou, tente você tmabém), passar de **3.000 notas** e montar um grafo alienígena. Nesse meio tempo fui construindo um sistema completo, dessa vez focado em eficácia, para centralizar minha vida ali.
+Até que, como um bom viciado, não parei por aí e continuei: migrei para o Obsidian e centralizei literalmente tudo lá: estudos, rotina, projetos profissionais, notas pessoais, escritos do dia e pensamentos soltos só para tirar coisas da mente. Notas simples, onde eu só precisava escrever e conectar uma nota na outra — até eu me tornar um ótimo escritor (a escrita me salvou, tente você também), passar de **3.000 notas** e montar um grafo alienígena. Nesse meio tempo fui construindo um sistema completo, dessa vez focado em eficácia, para centralizar minha vida ali.
 
 Uso o Obsidian como meu Segundo Cérebro há alguns anos, totalmente manual, com alguns plugins e facilitadores — mas nada perto da virada completa na mesa que a IA causou. Fui bem cauteloso para decidir finalmente usar IA da forma certa, botando pra fazer o trabalho sujo e burocrático pra mim.
 
