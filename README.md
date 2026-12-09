@@ -2,7 +2,7 @@
 
 > Sensor térmico e motor cinético medindo a temperatura real de projetos, metas e estudos no Vault.
 
-`branch: mark-5` · [main](https://github.com/realgrando/tyler) · [← mark-4](https://github.com/realgrando/tyler/tree/mark-4) · **mark-5** · [mark-6 →](https://github.com/realgrando/tyler/tree/mark-6) · [MIT](LICENSE)
+`branch: mark-5` · `06/11/2026` · [main](https://github.com/realgrando/tyler) · [← mark-4](https://github.com/realgrando/tyler/tree/mark-4) · **mark-5** · [mark-6 →](https://github.com/realgrando/tyler/tree/mark-6) · [MIT](LICENSE)
 
 ---
 
