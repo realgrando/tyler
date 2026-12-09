@@ -1,36 +1,38 @@
-# T.Y.L.E.R — MARK VI
+# T.Y.L.E.R — MARK VII
 
-> Memória temporal de longo prazo: síntese cronológica do cofre, bundles temáticos para RAG e higiene semântica de tags.
+> Integração direta com Google Workspace pelo terminal: Calendar, Tasks, Gmail e Drive via OAuth local.
 
-`branch: mark-6` · [main](https://github.com/realgrando/tyler) · [← mark-5](https://github.com/realgrando/tyler/tree/mark-5) · **mark-6** · [mark-7 →](https://github.com/realgrando/tyler/tree/mark-7) · [MIT](LICENSE)
+`branch: mark-7` · [main](https://github.com/realgrando/tyler) · [← mark-6](https://github.com/realgrando/tyler/tree/mark-6) · **mark-7** · [mark-8 →](https://github.com/realgrando/tyler/tree/mark-8) · [MIT](LICENSE)
 
 ---
 
-## O que mudou (MARK VI)
+## O que mudou (MARK VII)
 
-Um Segundo Cérebro com anos de escrita e milhares de notas tem ouro enterrado no histórico, mas jogar tudo cru no prompt destrói atenção e contexto — e tags acumuladas sem padrão sujam o grafo. No **MARK VI** criei a camada de **cognição cronológica e higiene semântica**: scripts determinísticos que lêem o índice SQLite, compilam a evolução ano a ano em pacotes limpos e padronizam a taxonomia de tags, deixando toda a base estruturalmente pronta para buscas profundas e futuros pipelines de RAG.
+Por mais organizado que fosse o Obsidian, minha vida operacional real ainda dependia de abrir abas do navegador para checar compromissos, criar lembretes, responder e-mails ou buscar arquivos no Drive. No **MARK VII** o Tyler ganhou braços externos sobre o **Google Workspace**: quatro CLIs próprias autenticadas localmente via OAuth 2.0, permitindo que o agente cruze minha agenda real no boot matinal, crie tarefas em um segundo, consulte e-mails pendentes e manipule arquivos no Drive direto do chat.
 
 ---
 
 ## O que entra nesta versão
 
-- **Síntese Cronológica (`scripts/vault_chronological_cognition.py`):** agrupa todas as notas indexadas por ano e domínio, mapeia volume de escrita, tags dominantes e notas mais densas, exportando `tyler_chronological_cognition.md` e `tyler_chronological_ledger.json`.
-- **Compilador de Bundles (`scripts/generate_chronological_bundles.py`):** gera pacotes consolidados por período e área (`Archive`, semestres, `Personal_Thoughts`, `Engineering_and_Study`) ideais para revisões longas e ingestão vetorial futura.
-- **Limpeza Semântica (`scripts/tag_cleaner.py`):** normaliza tags redundantes ou fora de padrão no frontmatter YAML em lote, mantendo o grafo limpo e consultável.
+- **Google Calendar (`scripts/gcalendar.py`):** lista compromissos do dia/semana, cria e atualiza eventos com retorno em JSON limpo para cruzar no planejamento diário.
+- **Google Tasks (`scripts/gtasks.py`):** cria, lista, conclui e limpa tarefas direto das listas do Google Tasks — ponte instantânea entre um dump rápido no chat e lembretes no celular.
+- **Gmail (`scripts/gmail.py`):** busca threads, lê mensagens relevantes e auxilia na triagem sem abrir a caixa de entrada e perder foco.
+- **Google Drive (`scripts/gdrive.py`):** lista, busca e sincroniza documentos na nuvem direto da linha de comando.
 
 ---
 
 ## Setup Local
 
 ```bash
-git clone -b mark-6 https://github.com/realgrando/tyler.git
-python3 scripts/vault_deep_indexer.py
-python3 scripts/vault_chronological_cognition.py
-python3 scripts/generate_chronological_bundles.py
+git clone -b mark-7 https://github.com/realgrando/tyler.git
+pip install google-api-python-client google-auth-httplib2 google-auth-oauthlib
+# Coloque seu credentials.json (OAuth Desktop App) em ~/.config/tyler/google/
+python3 scripts/gcalendar.py auth
+python3 scripts/gtasks.py list
 ```
 
 ---
 
 ## Próximos Passos
 
-Até aqui o Tyler domina completamente tudo que vive *dentro* do Obsidian — rotina, dados, clima, BI, termodinâmica e história de anos. O próximo salto no **MARK VII** é romper a bolha do cofre e dar braços ao agente no mundo real: conectar direto na agenda, tarefas, e-mails e arquivos do **Google Workspace**.
+Com o mundo profissional e a agenda conectados ao terminal, o próximo ponto de atrito era a disciplina nos estudos de longo prazo: manter revisão espaçada viva todo dia sem deixar filas explodirem. No **MARK VIII** o Tyler se integra direto ao **Anki** com um guardião determinístico que monitora cards pendentes e trava o fechamento do dia se o estudo não foi feito.

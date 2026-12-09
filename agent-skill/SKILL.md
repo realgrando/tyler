@@ -132,3 +132,8 @@ O usuário **NÃO precisa pedir manualmente para spawnar um subagente**. Quando 
 - **Linha do Tempo Cognitiva (`scripts/vault_chronological_cognition.py`):** sintetiza anos de notas indexadas em SQLite em um dossiê cronológico enxuto (`Markdown + JSON`).
 - **Compilador de Bundles (`scripts/generate_chronological_bundles.py`):** gera pacotes temáticos e temporais prontos para contexto longo e preparação de RAG.
 - **Higiene de Taxonomia (`scripts/tag_cleaner.py`):** normaliza tags duplicadas/ruidosas em lote preservando integridade do grafo.
+
+---
+
+## BRAÇOS EXTERNOS — GOOGLE WORKSPACE (MARK VII)
+- **Calendar, Tasks, Gmail & Drive (`scripts/gcalendar.py`, `gtasks.py`, `gmail.py`, `gdrive.py`):** CLIs locais via OAuth 2.0 (`~/.config/tyler/google/`) permitindo leitura e escrita direta na agenda, lista de tarefas, caixa de entrada e Drive sem sair do terminal.
