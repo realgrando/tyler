@@ -1,38 +1,35 @@
-# T.Y.L.E.R — MARK VII
+# T.Y.L.E.R — MARK VIII
 
-> Integração direta com Google Workspace pelo terminal: Calendar, Tasks, Gmail e Drive via OAuth local.
+> Integração direta com o Anki: criação de flashcards via terminal, métricas de retenção e guardião determinístico de estudo.
 
-`branch: mark-7` · [main](https://github.com/realgrando/tyler) · [← mark-6](https://github.com/realgrando/tyler/tree/mark-6) · **mark-7** · [mark-8 →](https://github.com/realgrando/tyler/tree/mark-8) · [MIT](LICENSE)
+`branch: mark-8` · [main](https://github.com/realgrando/tyler) · [← mark-7](https://github.com/realgrando/tyler/tree/mark-7) · **mark-8** · [mark-9 →](https://github.com/realgrando/tyler/tree/mark-9) · [MIT](LICENSE)
 
 ---
 
-## O que mudou (MARK VII)
+## O que mudou (MARK VIII)
 
-Por mais organizado que fosse o Obsidian, minha vida operacional real ainda dependia de abrir abas do navegador para checar compromissos, criar lembretes, responder e-mails ou buscar arquivos no Drive. No **MARK VII** o Tyler ganhou braços externos sobre o **Google Workspace**: quatro CLIs próprias autenticadas localmente via OAuth 2.0, permitindo que o agente cruze minha agenda real no boot matinal, crie tarefas em um segundo, consulte e-mails pendentes e manipule arquivos no Drive direto do chat.
+Estudar sem revisão espaçada faz boa parte do conhecimento evaporar em semanas — mas abrir o Anki manualmente para criar cards depois de cada aula ou livro gera fricção, e em dias corridos a fila acumula fácil. No **MARK VIII** conectei o Tyler diretamente ao **Anki**: ele consegue transformar sínteses de notas em flashcards prontos via AnkiConnect e ainda roda um guardião local que lê o banco SQLite do Anki para conferir quantos cards foram revisados hoje e impedir que o dia feche em zero sem cobrança real.
 
 ---
 
 ## O que entra nesta versão
 
-- **Google Calendar (`scripts/gcalendar.py`):** lista compromissos do dia/semana, cria e atualiza eventos com retorno em JSON limpo para cruzar no planejamento diário.
-- **Google Tasks (`scripts/gtasks.py`):** cria, lista, conclui e limpa tarefas direto das listas do Google Tasks — ponte instantânea entre um dump rápido no chat e lembretes no celular.
-- **Gmail (`scripts/gmail.py`):** busca threads, lê mensagens relevantes e auxilia na triagem sem abrir a caixa de entrada e perder foco.
-- **Google Drive (`scripts/gdrive.py`):** lista, busca e sincroniza documentos na nuvem direto da linha de comando.
+- **Anki CLI (`scripts/anki_tool.py`):** conversa com o plugin **AnkiConnect** (`localhost:8765`) para listar decks, consultar cards pendentes e injetar novos flashcards gerados a partir de aulas, livros e zettels do cofre.
+- **Guardião Determinístico (`scripts/tyler-anki-guard`):** acessa o SQLite local do Anki em modo leitura segura (mesmo com o app aberto), contabiliza revisões feitas no dia e cards vencidos, funcionando como trava real de disciplina no fechamento noturno.
 
 ---
 
 ## Setup Local
 
 ```bash
-git clone -b mark-7 https://github.com/realgrando/tyler.git
-pip install google-api-python-client google-auth-httplib2 google-auth-oauthlib
-# Coloque seu credentials.json (OAuth Desktop App) em ~/.config/tyler/google/
-python3 scripts/gcalendar.py auth
-python3 scripts/gtasks.py list
+git clone -b mark-8 https://github.com/realgrando/tyler.git
+export TYLER_ANKI_DB="$HOME/.local/share/Anki2/User 1/collection.anki2"
+python3 scripts/anki_tool.py decks
+./scripts/tyler-anki-guard
 ```
 
 ---
 
 ## Próximos Passos
 
-Com o mundo profissional e a agenda conectados ao terminal, o próximo ponto de atrito era a disciplina nos estudos de longo prazo: manter revisão espaçada viva todo dia sem deixar filas explodirem. No **MARK VIII** o Tyler se integra direto ao **Anki** com um guardião determinístico que monitora cards pendentes e trava o fechamento do dia se o estudo não foi feito.
+Com agenda, tarefas, Obsidian, BI e estudos operando no terminal, o último grande atrito de entrada de dados era o teclado: no fim de um dia cansativo, digitar tudo que aconteceu dá preguiça. No **MARK IX** entra **captura e transcrição de voz 100% offline no Linux** via `PipeWire + whisper.cpp`, permitindo descarregar o dia inteiro falando naturalmente.

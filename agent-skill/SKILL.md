@@ -137,3 +137,9 @@ O usuário **NÃO precisa pedir manualmente para spawnar um subagente**. Quando 
 
 ## BRAÇOS EXTERNOS — GOOGLE WORKSPACE (MARK VII)
 - **Calendar, Tasks, Gmail & Drive (`scripts/gcalendar.py`, `gtasks.py`, `gmail.py`, `gdrive.py`):** CLIs locais via OAuth 2.0 (`~/.config/tyler/google/`) permitindo leitura e escrita direta na agenda, lista de tarefas, caixa de entrada e Drive sem sair do terminal.
+
+---
+
+## INTEGRAÇÃO COM ANKI & GUARDIÃO DE ESTUDO (MARK VIII)
+- **Anki CLI (`scripts/anki_tool.py`):** integra com AnkiConnect para criar cards direto das notas do Obsidian e ler estatísticas de decks.
+- **Guardião Determinístico (`scripts/tyler-anki-guard`):** consulta o banco SQLite do Anki (`TYLER_ANKI_DB`) auditando cards revisados hoje e pendências antes do encerramento do dia.

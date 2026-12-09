@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""
+tyler-anki-guard — Sentinela de Alerta Desktop para o Streak do Anki
+=====================================================================
+Executado via systemd --user timer diariamente às 20:30 e 21:45.
+Se cards_reviewed_today == 0, dispara notify-send critical na interface gráfica.
+"""
+
+import os
+import shutil
+import sqlite3
+import subprocess
+import sys
+from datetime import datetime, timedelta
+from pathlib import Path
+
+ANKI_DB_PATH = Path(os.environ.get("TYLER_ANKI_DB", str(Path.home() / ".local/share/Anki2/User 1/collection.anki2")))
+
+
+def get_cards_reviewed_today() -> int:
+    if not ANKI_DB_PATH.exists():
+        return 0
+
+    tmp_db = Path("/tmp/anki_guard_ro.sqlite")
+    try:
+        shutil.copy2(ANKI_DB_PATH, tmp_db)
+        for ext in ("-wal", "-shm"):
+            wal_src = Path(str(ANKI_DB_PATH) + ext)
+            if wal_src.exists():
+                shutil.copy2(wal_src, Path(str(tmp_db) + ext))
+
+        conn = sqlite3.connect(str(tmp_db))
+        conn.create_collation("unicase", lambda a, b: (a.lower() > b.lower()) - (a.lower() < b.lower()))
+        cur = conn.cursor()
+
+        now = datetime.now()
+        if now.hour < 4:
+            cutoff = (now - timedelta(days=1)).replace(hour=4, minute=0, second=0, microsecond=0)
+        else:
+            cutoff = now.replace(hour=4, minute=0, second=0, microsecond=0)
+        cutoff_ms = int(cutoff.timestamp() * 1000)
+
+        cur.execute("SELECT COUNT(*) FROM revlog WHERE id >= ?", (cutoff_ms,))
+        row = cur.fetchone()
+        count = int(row[0]) if row else 0
+        conn.close()
+        return count
+    except Exception:
+        return 0
+
+
+def main() -> int:
+    reviewed = get_cards_reviewed_today()
+    if reviewed == 0:
+        # Envia notificação crítica para a sessão gráfica do usuário
+        env = os.environ.copy()
+        if "DISPLAY" not in env:
+            env["DISPLAY"] = ":0"
+        if "DBUS_SESSION_BUS_ADDRESS" not in env:
+            uid = os.getuid()
+            env["DBUS_SESSION_BUS_ADDRESS"] = f"unix:path=/run/user/{uid}/bus"
+
+        title = "🚨 TYLER: ANKI ZERADO HOJE!"
+        body = "0 cards revisados hoje. Faça 5 min de Anki agora para proteger o streak!"
+        try:
+            subprocess.run(
+                ["/usr/bin/notify-send", "-u", "critical", "-a", "Tyler Anki Guard", title, body],
+                env=env,
+                check=False,
+                timeout=5,
+            )
+        except Exception:
+            pass
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
