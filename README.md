@@ -2,7 +2,7 @@
 
 > Memória temporal de longo prazo: síntese cronológica do cofre, bundles temáticos para RAG e higiene semântica de tags.
 
-`branch: mark-6` · [main](https://github.com/realgrando/tyler) · [← mark-5](https://github.com/realgrando/tyler/tree/mark-5) · **mark-6** · [mark-7 →](https://github.com/realgrando/tyler/tree/mark-7) · [MIT](LICENSE)
+`branch: mark-6` · `08/11/2026` · [main](https://github.com/realgrando/tyler) · [← mark-5](https://github.com/realgrando/tyler/tree/mark-5) · **mark-6** · [mark-7 →](https://github.com/realgrando/tyler/tree/mark-7) · [MIT](LICENSE)
 
 ---
 
