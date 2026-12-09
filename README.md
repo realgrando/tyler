@@ -2,7 +2,7 @@
 
 > Biometeorologia automática via Open-Meteo injetando variáveis ambientais direto na Daily.
 
-`branch: mark-3` · [main](https://github.com/realgrando/tyler) · [← mark-2](https://github.com/realgrando/tyler/tree/mark-2) · **mark-3** · [mark-4 →](https://github.com/realgrando/tyler/tree/mark-4) · [MIT](LICENSE)
+`branch: mark-3` · `28/10/2026` · [main](https://github.com/realgrando/tyler) · [← mark-2](https://github.com/realgrando/tyler/tree/mark-2) · **mark-3** · [mark-4 →](https://github.com/realgrando/tyler/tree/mark-4) · [MIT](LICENSE)
 
 ---
 
