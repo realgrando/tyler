@@ -51,6 +51,18 @@ flowchart LR
 - **Auto-ajuste e Meta-Governança (`sop_00_meta_governance.md`):** detecta fluxos recorrentes e propõe novos SOPs ou sub-agentes; qualquer mudança estrutural (novo campo na Daily ou nova classe) dispara a **Matriz de Impacto Cruzado**, atualizando template, classe, schema e SOP em bloco com snapshot Git prévio.
 - **Sub-agentes isolados (`subagents/`):** disparados em sessões separadas para não poluir o contexto principal — `code-engineer` (implementação, Clean Arch/DDD e testes via terminal), `vault-librarian` (*Root Cleaner* cognitivo lendo conteúdo real + triagem de Inboxes) e `vault-miner` (pesquisa read-only em dezenas de notas antigas retornando dossiê enxuto com citações).
 
+**Exemplos de uso no dia a dia:**
+- **Abertura e fechamento do dia:** mando um *"Bom dia"* e ele cruza ciclo ativo, metas da semana e pendências; à noite fecha a Daily, atualiza métricas e consolida o resumo sem eu preencher campo por campo.
+- **Dump-to-Vault (tudo misturado numa mensagem só):** jogo treino, ideia de projeto, trecho de livro e uma reflexão juntos — ele fatia tudo em um turno, grava os dados na Daily, cria as notas novas com `[[wikilinks]]` e mantém o YAML padronizado.
+- **Faxina do cofre (`vault-librarian`):** lê notas soltas jogadas na raiz ou acumuladas nas Inboxes, entende o conteúdo real e move cada uma para a pasta e classe corretas.
+- **Metas e revisões em cascata:** cria, atualiza e audita metas semanais, mensais e anuais, gera a consolidação do período e rotaciona a memória (`Hot -> Cold`).
+- **Pesquisa, estudos e código:** cria notas de livros e aulas sugerindo flashcards, minera dezenas de notas antigas (`vault-miner`) retornando contexto pronto, atua como *Sparring Partner* em decisões e aciona o `code-engineer` direto nos repositórios quando a tarefa é programação.
+
+**Impacto real na rotina:**
+- **~2h por dia devolvidas:** o trabalho braçal de abrir templates, preencher frontmatter, conectar links, limpar pastas e revisar metas sumiu.
+- **Fricção zero para capturar:** mesmo em dias corridos o Segundo Cérebro não atrasa — uma mensagem curta no terminal mantém tudo vivo e atualizado.
+- **Menos manutenção, mais execução:** o Obsidian deixou de ser um sistema que exigia energia para ser mantido e voltou a trabalhar a meu favor, liberando cabeça para código, treino e estudo profundo.
+
 <details>
 <summary><strong>Estrutura de arquivos (mark-1)</strong></summary>
 
@@ -75,16 +87,18 @@ tyler/ (branch: mark-1)
 
 </details>
 
-**Setup local:**
+---
+
+## Setup Local
+
 ```bash
 git clone -b mark-1 https://github.com/realgrando/tyler.git
 ```
-Copie `vault-template/` para o seu Obsidian com **Dataview**, **Templater** e **Metadata Menu** ativos ([SETUP_GUIDE.md](SETUP_GUIDE.md)), copie `agent-skill/` para o diretório de skills do seu agente (Antigravity CLI, Claude Code, etc.), personalize `cognitive_profile_template.md` e mande o primeiro *"Bom dia"*.
+
+Copie `vault-template/` para o seu Obsidian com **Dataview**, **Templater** e **Metadata Menu** ativos ([SETUP_GUIDE.md](SETUP_GUIDE.md)), coloque `agent-skill/` no diretório de skills do seu agente (Antigravity CLI, Claude Code, etc.), personalize `cognitive_profile_template.md` e mande o primeiro *"Bom dia"*.
 
 ---
 
-## Norte do Projeto
+## Próximos Passos
 
-> No MARK I tudo ainda é na mão mesmo: abrir arquivo Markdown, moldar o perfil cognitivo, ajustar SOP por SOP e plugar no Obsidian. Mas montando peça por peça já fica claro que dá para padronizar cada bloco disso em um site ou app no futuro, onde qualquer pessoa configure o próprio agente visualmente com poucas linhas ou templates. Por enquanto o laboratório é aqui, no código cru, validando no uso real.
-
-*Visão fixa presente em todos os MARKs, evoluindo junto com o projeto:* o norte final do **T.Y.L.E.R** é um **Jarvis de fato** — um sistema pessoal contínuo, inteligente e autônomo cobrindo rotina, engenharia, decisões e conhecimento. O Obsidian não é o quebra-cabeça inteiro, é apenas a primeira peça; cada camada dos próximos MARKs (banco indexador, motor de BI, sensor térmico, RAG profundo sobre todo o histórico e novas interfaces) nasce pensada para ir se desacoplando aos poucos, operando com o Obsidian ou de forma totalmente independente.
+No **MARK I** tudo ainda é construído e ajustado na mão mesmo — abrir arquivo Markdown, moldar o perfil cognitivo, refinar SOP por SOP e plugar direto no Obsidian — e já nasce forte a ideia de, lá na frente, padronizar cada bloco dessa arquitetura em um site ou app onde qualquer pessoa consiga customizar o próprio agente visualmente, escrevendo poucas linhas ou escolhendo templates em vez de editar arquivo manualmente. Mais importante ainda: o Obsidian não é o quebra-cabeça inteiro, é apenas a primeira peça. O norte final do **T.Y.L.E.R** é construir um **Jarvis de fato** — um sistema pessoal contínuo, inteligente e autônomo cobrindo rotina, engenharia, decisões e conhecimento. Os próximos MARKs vão desacoplando essa arquitetura peça por peça: primeiro um banco de dados indexador para consultar milhares de notas em milissegundos, depois um motor próprio de BI e análise comportamental, sensores de rotina e inércia, RAG profundo sobre todo o histórico e novas interfaces — tudo pensado para funcionar junto com o Obsidian como camada opcional ou de forma totalmente independente dele. Por enquanto, o laboratório segue aqui no código cru, evoluindo no uso real a cada versão.
