@@ -2,7 +2,7 @@
 
 > Kernel determinístico unificado (`tyler-core`): boot, ingest, shutdown, debrief, CRUD validado e toda a telemetria compilada em uma única arquitetura Python.
 
-`branch: mark-10` · [main](https://github.com/realgrando/tyler) · [← mark-9](https://github.com/realgrando/tyler/tree/mark-9) · **mark-10** · [MIT](LICENSE)
+`branch: mark-10` · `21/11/2026` · [main](https://github.com/realgrando/tyler) · [← mark-9](https://github.com/realgrando/tyler/tree/mark-9) · **mark-10** · [MIT](LICENSE)
 
 ---
 
