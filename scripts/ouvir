@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+export LD_LIBRARY_PATH="$HOME/.local/bin:$LD_LIBRARY_PATH"
+INPUT_FILE="${1:-$HOME/Downloads/voice_memo.wav}"
+if [ ! -f "$INPUT_FILE" ]; then
+    echo "Arquivo $INPUT_FILE não encontrado."
+    exit 1
+fi
+CONV_FILE="/tmp/whisper_temp_16k.wav"
+ffmpeg -y -i "$INPUT_FILE" -ar 16000 -ac 1 -c:a pcm_s16le "$CONV_FILE" -loglevel error
+~/.local/bin/whisper-cli -m ~/.local/share/whisper/ggml-base.bin -l pt -f "$CONV_FILE" --output-txt -of /tmp/transcription
+echo ""
+echo "=== TRANSCRIÇÃO ==="
+cat /tmp/transcription.txt

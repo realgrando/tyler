@@ -143,3 +143,8 @@ O usuário **NÃO precisa pedir manualmente para spawnar um subagente**. Quando 
 ## INTEGRAÇÃO COM ANKI & GUARDIÃO DE ESTUDO (MARK VIII)
 - **Anki CLI (`scripts/anki_tool.py`):** integra com AnkiConnect para criar cards direto das notas do Obsidian e ler estatísticas de decks.
 - **Guardião Determinístico (`scripts/tyler-anki-guard`):** consulta o banco SQLite do Anki (`TYLER_ANKI_DB`) auditando cards revisados hoje e pendências antes do encerramento do dia.
+
+---
+
+## VOZ OFFLINE NO LINUX — WHISPER LOCAL (MARK IX)
+- **Captura & Transcrição Local (`scripts/memo` + `scripts/ouvir`):** gravação de áudio via PipeWire (`pw-record`) + conversão `ffmpeg` 16 kHz mono + transcrição offline em português usando `whisper.cpp` (`ggml-base.bin`), sem enviar áudios pessoais para nuvem de terceiros.

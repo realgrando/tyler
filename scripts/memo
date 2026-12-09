@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Voice memo recorder for Tyler / User
+TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
+OUTPUT_FILE="$HOME/Downloads/voice_memo_${TIMESTAMP}.wav"
+LATEST_LINK="$HOME/Downloads/voice_memo.wav"
+
+echo "🎙️  [GRAVANDO] Microfone ativado... Pode falar tudo!"
+echo "👉 Pressione [ENTER] quando terminar para salvar."
+
+pw-record "$OUTPUT_FILE" >/dev/null 2>&1 &
+REC_PID=$!
+
+# Wait for user to press Enter
+read -r
+
+# Clean shutdown to finalize WAV header
+kill -INT "$REC_PID" 2>/dev/null
+wait "$REC_PID" 2>/dev/null
+
+# Create/update symlink to latest audio
+ln -sf "$OUTPUT_FILE" "$LATEST_LINK"
+
+echo "✅ Áudio salvo com sucesso em: $OUTPUT_FILE"
+echo "🔗 Link mais recente atualizado em: $LATEST_LINK"
+echo "💬 Agora só joga aqui pro Tyler: 'Tyler, ouve o áudio'!"
