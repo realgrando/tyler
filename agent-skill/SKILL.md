@@ -120,3 +120,8 @@ O usuário **NÃO precisa pedir manualmente para spawnar um subagente**. Quando 
 
 ## MOTOR DE BI & TELEMETRIA ESTATÍSTICA (MARK IV)
 - **Motor Analítico (`scripts/daily_telemetry.py` + `sops/sop_05_telemetry_bi.md`):** calcula correlações de Pearson (`T0`, `Lag-1`, `Lag-2`), janela causal de 72h, deltas percentuais, projeção de 48h e gráficos ASCII direto no terminal.
+
+---
+
+## SENSOR TÉRMICO & TERMODINÂMICA DO COFRE (MARK V)
+- **Motor Cinético (`scripts/vault_kinetic_engine.py` + `core/kinetic_bridge.py` + `sops/sop_04_inertia_sensor.md`):** mede a temperatura real de metas, projetos, estudos e livros usando `inertia_ttl` e Proof-of-Work efetivo, sinalizando estagnação e deriva automaticamente.
