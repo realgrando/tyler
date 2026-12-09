@@ -18,7 +18,7 @@ Este guia ensina, passo a passo, como montar do zero o seu **Segundo Cérebro no
 
 O sistema combina dois componentes principais:
 1. **Obsidian Vault (Hardware / Memória):** Uma estrutura de arquivos Markdown limpa, organizada no modelo *Hub-and-Spoke*, com templates relacionais em DataviewJS e classes tipadas via Metadata Menu.
-2. **AI Agent Skill (Software / Inteligência):** Um agente autônomo com rituais diários ("Bom dia" / "Boa noite"), sensor de inércia para evitar frentes paradas, capacidade de capturar pensamentos soltos (Dump-to-Vault) e sub-agentes para tarefas pesadas.
+2. **AI Agent Skill (Software / Inteligência):** Um agente autônomo em Markdown com personalidade 100% customizável, rituais diários ("Bom dia" / "Boa noite"), captura unificada de rotina e pensamentos (Dump-to-Vault), auto-evolução governada e sub-agentes isolados para tarefas pesadas.
 
 ---
 

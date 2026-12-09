@@ -20,7 +20,7 @@ Para erradicar a "Alucinação por Omissão Positiva" (assumir falsos positivos 
 
 - **CAMADA 2 (Escuta Estritamente Literal durante o dia):**
   - Dados objetivos de sono (`bio_bed_time`, `bio_wake_time`, `bio_sleep_hours`, `bio_sleep_quality` se declarado), treino (`bio_training_*`), alimentação/cafeína/fármacos (`bio_caffeine_doses`, `bio_meds_taken`, `bio_last_meal_time`) e hábitos binários (`h_*`).
-  - **INVARIANTE CRÍTICA:** Agente SÓ pode preencher um campo da Camada 2 se o Usuário declarar o fato **EXPLICITAMENTE** (ex: *"tomei a cetirizina"*, *"fiz minha oração matinal"*, *"bati a meta de água"*). É expressamente PROIBIDO deduzir `h_spiritual_anchor: true` só porque o Usuário fez reflexão espiritual, deduzir `bio_meds_taken` só porque consta no ciclo ativo, ou deduzir `h_clean_diet: true` por causa de uma refeição saudável isolada. Se não foi dito explicitamente, o campo PERMANECE `null` para ser auditado no questionário noturno.
+  - **INVARIANTE CRÍTICA:** Agente SÓ pode preencher um campo da Camada 2 se o Usuário declarar o fato **EXPLICITAMENTE** (ex: *"tomei a vitamina D"*, *"fiz minha meditação matinal"*, *"bati a meta de água"*). É expressamente PROIBIDO deduzir `h_spiritual_anchor: true` só porque o Usuário fez reflexão filosófica, deduzir `bio_meds_taken` só porque consta no ciclo ativo, ou deduzir `h_clean_diet: true` por causa de uma refeição saudável isolada. Se não foi dito explicitamente, o campo PERMANECE `null` para ser auditado no questionário noturno.
   - **Desambiguação de Cafeína vs. Alimentação:** *"Café da manhã"* refere-se à refeição matinal (comida/nutrição) e NÃO computa em `bio_caffeine_doses`. O campo `bio_caffeine_doses` é restrito a estimulantes declarados literalmente (expresso, energético, Monster/RedBull, pílula de cafeína).
 
 - **CAMADA 3 (Exclusivo da Declaração Direta / Áudio de Fechamento Noturno):**
@@ -92,7 +92,7 @@ Para erradicar a "Alucinação por Omissão Positiva" (assumir falsos positivos 
 - `bio_caffeine_doses: Integer` (Número exato de expressos, energéticos ou doses de cafeína ingeridas. INVARIANTE: 'café da manhã' refere-se à refeição matinal alimentar e NUNCA conta como cafeína; registrar apenas mediante menção explícita a estimulantes).
 - `bio_late_caffeine: Boolean` (True = Café ingerido após as 14:00; False = Zero cafeína tardia).
 - `bio_alcohol: Boolean` (True = Consumo de álcool no dia).
-- `bio_meds_taken: Array` (Lista genérica de fármacos do ciclo ativo: `[cetirizina_10mg, hidratante_barreira, suplemento_vit_d]`).
+- `bio_meds_taken: Array` (Lista genérica de suplementos ou fármacos do ciclo ativo: `[suplemento_vit_d, omega_3, magnesio]`).
 
 ---
 

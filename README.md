@@ -1,112 +1,174 @@
-# 🧠 Obsidian Agent Skills: Life OS & Personal AI Architecture
+<div align="center">
 
-> **A production-grade Second Brain in Obsidian paired with an autonomous Jarvis-style Personal AI Agent.**  
-> Governa rotina biológica, hábitos, estudos polímatas, engenharia de software, metas em cascata e toda a operação do Obsidian Vault.
+# T.Y.L.E.R — MARK I
+### *A Gênese: transformando o Obsidian em um Segundo Cérebro AI-First*
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Obsidian](https://img.shields.io/badge/Obsidian-v1.6%2B-purple.svg)](https://obsidian.md)
-[![Agent Protocol](https://img.shields.io/badge/Agent%20Kernel-v3.0-orange.svg)](#)
+[![Build](https://img.shields.io/badge/BUILD-MARK%20I-111111?style=for-the-badge&logo=github)](https://github.com/realgrando/tyler/tree/mark-1)
+[![Core](https://img.shields.io/badge/CORE-Obsidian%20AI--First-7C3AED?style=for-the-badge&logo=obsidian&logoColor=white)](#arquitetura-do-mark-i)
+[![Skill](https://img.shields.io/badge/KERNEL-Modular%20Markdown%20Skill-F97316?style=for-the-badge)](#como-funciona-por-baixo-do-capô)
+[![License](https://img.shields.io/badge/LICENSE-MIT-2563EB?style=for-the-badge)](LICENSE)
 
----
+**Linha do Tempo dos MARKs:**
+[**`main` (Índice)**](https://github.com/realgrando/tyler) · **`► mark-1 (Você está aqui)`** · *`mark-2` (Em breve)*
 
-## 🌟 O QUE É ESTE PROJETO?
-
-Este repositório contém o ecossistema completo de **Life OS + Agente Pessoal de IA** desenvolvido para operar como um **co-piloto estratégico, conselheiro de vida e arquiteto de software** em simbiose com o seu Segundo Cérebro no Obsidian.
-
-Diferente de assistentes genéricos, este agente possui:
-- **Mimetismo Cognitivo:** Adota o seu tom de voz visceral em diários pessoais e a postura de Engenheiro de Software Sênior em artefatos técnicos.
-- **Rituais Diários Automatizados:** Inicialização Matinal (*"Bom dia"*), escuta contínua de desabafos e tarefas (*"Dump-to-Vault"*), e Fechamento Noturno com auditoria rígida anti-alucinação.
-- **Sensor de Inércia Termodinâmica:** Detecta automaticamente projetos parados há mais de 3 dias no Vault e congela o status para `paused` (Auto-Pause/Auto-Wake baseado em Proof of Work no disco).
-- **Sub-Agentes Especializados:** Disparo automático de sub-agentes isolados para codar (`code-engineer`), higienizar o cofre (`vault-librarian`) ou fazer mineração profunda (`vault-miner`).
+</div>
 
 ---
 
-## 🏛️ ARQUITETURA DO SISTEMA
+## ⚡ A Origem (Por que o MARK I nasceu)
+
+Eu sempre usei o Obsidian como meu Segundo Cérebro — estudos, projetos, metas, diários, livros, reflexões. Só que quem usa o Obsidian a sério descobre rápido o mesmo gargalo: **manter um cofre estruturado na mão dá trabalho demais**. Criar cada nota na pasta certa, preencher propriedades YAML, manter links, revisar a semana, escrever diário… quando a rotina aperta, o Segundo Cérebro vira um cemitério bonito de arquivos parados.
+
+O **Tyler MARK I** nasceu de uma virada simples de chave: **em vez de eu operar o Obsidian na mão, por que não estruturar o Obsidian inteiro para ser AI-First e construir um agente capaz de operar o meu Vault de ponta a ponta?**
+
+Esta branch guarda a **primeira build real** desse projeto — o núcleo puro em Markdown + estrutura AI-First do Obsidian que transformou minhas notas em um ambiente vivo operado por IA, onde eu converso naturalmente no terminal sobre o meu dia, meus projetos e meus estudos e o agente cuida de tudo diretamente no sistema de arquivos.
+
+---
+
+## 🎬 O MARK I na Prática
+
+### 1. Terminal + Obsidian ao vivo (operação autônoma no dia a dia)
+> *Terminal de um lado, Obsidian do outro: um comando natural no chat e o Tyler cria, edita e sincroniza notas no Vault em tempo real.*
+
+<p align="center">
+  <img src="assets/mark-1/demo-live-terminal-obsidian.gif" alt="Tyler MARK I alterando o Obsidian ao vivo pelo terminal" width="92%" />
+</p>
+
+### 2. A Estrutura do Obsidian AI-First
+> *Topologia Hub-and-Spoke dividida em Pessoal, Profissional, Study e Configs — feita para ser lida e operada sem atrito pela IA.*
+
+<p align="center">
+  <img src="assets/mark-1/vault-structure.png" alt="Estrutura de pastas e classes do Obsidian AI-First" width="88%" />
+</p>
+
+### 3. Tour pelo Vault por dentro
+> *Como o Obsidian funciona na prática: Daily dinâmica em DataviewJS, metas em cascata, classes tipadas e Grafo vivo.*
+
+<p align="center">
+  <img src="assets/mark-1/demo-obsidian-tour.gif" alt="Tour mostrando o funcionamento do Obsidian AI-First" width="92%" />
+</p>
+
+---
+
+## 🧠 Como Funciona por Baixo do Capô (Arquitetura do MARK I)
+
+O MARK I não é um prompt gigante jogado num chat. Ele foi arquitetado como um **Kernel modular em Markdown** conectado a um **Obsidian Vault estruturado para leitura e escrita autônoma por agentes**:
 
 ```mermaid
-flowchart TD
-    subgraph Mind ["🧑 Usuário (Mente Humana)"]
-        Voice["Fala / Áudios / Mensagens"]
-        Actions["Ações / Treinos / Código"]
-    end
-
-    subgraph Agent ["🤖 Personal Agent (Kernel v3.0)"]
-        Parser["1. Input Parsing & Fatiamento"]
-        Lazy["2. Lazy-Load SOPs & Contexto"]
-        Sub["3. Auto-Spawn de Subagentes"]
-        Teardown["4. Teardown & Event Bus"]
-    end
-
-    subgraph Vault ["📓 Obsidian Vault (Segundo Cérebro)"]
-        Central["Central/"]
-        Daily["Daily Notes (84 YAML Properties)"]
-        Goals["Targets Base (Cascata de Metas)"]
-        Hubs["Study & Profissional Hubs"]
-        Classes["Metadata Menu (17 Classes Tipadas)"]
-    end
-
-    Voice --> Parser
-    Actions --> Parser
-    Parser --> Lazy
-    Lazy --> Sub
-    Sub --> Teardown
-    Teardown --> Daily
-    Teardown --> Goals
-    Teardown --> Hubs
+flowchart LR
+    U["🧑 Você (Texto / Áudio / Comandos)"] --> K["⚙️ SKILL.md (Kernel MARK I)"]
+    K --> P["🧬 Perfil Cognitivo (100% Customizável)"]
+    K --> L["📂 Lazy-Load SOPs (00 a 03)"]
+    K --> M["💾 Memória em 3 Camadas (Hot / Stream / Cold)"]
+    K --> S["🤖 Auto-Spawn de Sub-Agentes"]
+    L --> V["📓 Obsidian Vault AI-First (17 Classes · 20 Templates)"]
+    S --> V
+    S --> C["💻 Repositórios de Código"]
 ```
+
+### 1. Kernel com Lazy-Loading e Orçamento de Contexto (`SKILL.md` + `sops/`)
+Em vez de injetar dezenas de páginas de regras em toda conversa (queimando tokens e derrubando a precisão), o Kernel segue um pipeline fixo de **4 estágios por turno** (`Input Parsing ➔ Lazy-Load ➔ Execução/Auto-Spawn ➔ Teardown`) com teto rígido de tamanho por arquivo (`~6 KB` no Kernel, `~6 KB` na Memória Quente e até `~15 KB` por SOP). A cada mensagem, o agente identifica a intenção e lê **exclusivamente** o SOP do domínio acionado antes de agir.
+
+### 2. Personalidade, Voz & Mimetismo 100% Customizáveis (`cognitive_profile_template.md`)
+A identidade do agente não é travada em código — ela vive em um arquivo Markdown aberto que você molda exatamente para o seu perfil:
+- **Tom e humor totalmente configuráveis:** você abre o arquivo e escolhe como o agente fala com você — pode deixá-lo com o humor seco e ácido do Jarvis, mais direto e provocador, mais analítico ou mais minimalista — definindo apelidos, nível de formalidade e como ele deve reagir quando notar padrões seus de fuga ou procrastinação.
+- **Contexto real de vida:** você mapeia sua rotina, projetos ativos, relacionamentos-chave, ambiente ideal de foco e armadilhas mentais para que o agente entenda a sua realidade em vez de responder de forma genérica.
+- **Mimetismo Cognitivo:** o agente adapta o estilo de escrita conforme o arquivo destino — redige diários e reflexões em **primeira pessoa fluida e autêntica** e vira a chave para postura cirúrgica de **Arquiteto de Software Sênior** em documentos técnicos e código.
+- **Princípio da Não-Cristalização:** notas antigas do Vault são interpretadas como registros históricos superados, nunca como rótulos estáticos sobre o seu momento atual.
+
+### 3. Operação Autônoma no Obsidian AI-First (`sop_03_vault_crud.md` + `vault-template/`)
+O agente lê, cria, classifica e edita qualquer nota diretamente no sistema de arquivos sem trabalho manual seu:
+- **Few-Shot Mirroring:** antes de criar uma nota nova em qualquer pasta, o agente lê 1 ou 2 notas irmãs recentes naquele diretório para replicar com exatidão a nomenclatura, o YAML, os wikilinks e o rodapé relacional.
+- **Ontologia Tipada no Obsidian:** `17` classes OOP via **Metadata Menu** derivadas de `classBase` e `classTracked` (`classDaily`, `classGoal`, `classMetric`, `classBook`, `classCourse`, `classSubject`, `classPro`, `classVenture`, `classThought`, `classHub`, etc.), `20` templates com painéis **DataviewJS** e gerador automático da árvore temporal (`createNotesSystem.js`).
+- **Protocolos especializados integrados:** criação de cursos e aulas (com sugestões automáticas de flashcards), biblioteca de livros com progresso, artefatos profissionais vinculados a Ventures, metas em cascata (`Weekly ➔ Monthly ➔ Annual`), métricas quantitativas e modo *Sparring Partner* socrático para decisões estratégicas.
+
+### 4. Rituais Diários, Dump-to-Vault & Memória em 3 Camadas (`sop_01`, `sop_02`, `state/`)
+- **Inicialização Matinal (*"Bom dia"*):** cruza agenda, ciclo ativo e metas semanais para entregar um briefing direto definindo a prioridade nuclear do dia e separando recalibragens legítimas de rota de distrações disfarçadas.
+- **Dump-to-Vault (Descompressão Unificada):** você despeja um áudio transcrito ou texto corrido misturando múltiplos temas e o agente fatia tudo em um único turno — atualiza os dados do dia no YAML da Daily, funde reflexões na narrativa do diário, encaminha tarefas soltas e cria notas estruturadas para ideias novas.
+- **Fechamento Noturno & Revisões Periódicas:** audita o dia com regra anti-inflação nas escalas (`0–5`), compila a linha do tempo cronológica na Daily e executa fechamentos/aberturas semanais e mensais com rotação de memória.
+- **Memória Persistente em 3 Camadas (`state/`):**
+  - `memory_hot_palace.md` — *Save game* ativo dos últimos 7 dias, ciclo vigente e prioridades (`~6 KB`).
+  - `today_stream.md` — *Gravador de voo* (Event Bus append-only) registrando cada evento do dia com timestamp.
+  - `memory_cold_archive.md` — *Arquivo frio* particionado por ano para onde cada semana encerrada é rotacionada sem inflar o contexto diário.
+
+### 5. Auto-Ajuste & Meta-Governança (`sop_00_meta_governance.md`)
+A arquitetura foi construída para **se ajustar e evoluir com o uso real**:
+- **Detector Proativo de Evolução:** quando surge um padrão recorrente ainda não documentado, o agente executa por primeiros princípios e propõe formalizá-lo na arquitetura.
+- **Matriz de Impacto Cruzado:** toda alteração estrutural (ex: criar um campo na Daily ou uma nova classe) atualiza em transação única todos os arquivos acoplados (template, classe, schema e SOP), impedindo dessincronização — sempre com snapshot Git antes de editar.
+
+### 6. Tríade de Sub-Agentes Isolados (`subagents/`)
+Para operações pesadas não sobrecarregarem o contexto principal, o Kernel faz auto-spawn de sub-agentes dedicados:
+- **`code-engineer`** *(alto raciocínio · leitura/escrita)* — atua direto nos repositórios de código no terminal seguindo Clean Architecture, DDD, tipagem estrita e validação real de build/testes.
+- **`vault-librarian`** *(modelo rápido · leitura/escrita)* — roda o **Root Cleaner cognitivo** (lê o conteúdo real das notas soltas na raiz sem regex cego) e triagem em lote das Inboxes preservando 100% do conteúdo e datas originais.
+- **`vault-miner`** *(modelo leve · 100% read-only)* — varre dezenas de notas e diários antigos para cruzar contexto, extrair citações literais e mapear evolução cronológica devolvendo apenas um dossiê enxuto.
 
 ---
 
-## 📁 ESTRUTURA DO REPOSITÓRIO
+## 📁 Estrutura da Build (`mark-1`)
 
 ```text
-obsidian-agent-skills/
-├── README.md                          # Visão geral e documentação principal
-├── SETUP_GUIDE.md                     # Guia passo a passo de configuração para iniciantes
-├── agent-skill/                       # O Kernel do Agente de IA (Pronto para Antigravity/Claude Code)
-│   ├── SKILL.md                       # O cérebro do agente (Kernel v3.0 com algoritmo de raciocínio)
+tyler/ (branch: mark-1)
+├── README.md                                 # Documentação técnica e diário do MARK I
+├── SETUP_GUIDE.md                            # Guia completo passo a passo
+├── assets/mark-1/                            # GIFs e prints da build MARK I
+├── agent-skill/                              # O Kernel Cognitivo do Agente
+│   ├── SKILL.md                              # Pipeline por turno, Lazy-Load e invariantes
 │   ├── resources/
-│   │   ├── cognitive_profile_template.md # Template para você preencher sobre sua identidade e voz
-│   │   ├── daily_yaml_schema.md       # Dicionário formal das 84 propriedades de telemetria da Daily
-│   │   └── vault_schema_map.md        # Mapa topológico das pastas, classes e convenções do Vault
+│   │   ├── cognitive_profile_template.md     # Identidade, tom, humor e mimetismo (100% editável)
+│   │   ├── daily_yaml_schema.md              # Dicionário de dados da Daily
+│   │   └── vault_schema_map.md               # Topologia de pastas, 17 classes e 20 templates
 │   ├── sops/
-│   │   ├── sop_00_meta_governance.md  # Governança de regras, evolução e matriz de impacto cruzado
-│   │   ├── sop_01_daily_rituals.md    # Inicialização matinal, Dump-to-Vault e Fechamento Noturno
-│   │   ├── sop_02_periodic_reviews.md # Revisões semanais, mensais e rotação de memória
-│   │   ├── sop_03_vault_crud.md       # Criação de cursos, projetos, metas com Few-Shot Mirroring
-│   │   └── sop_04_inertia_sensor.md   # Sensor de inércia, Proof of Work e auto-pause/wake
+│   │   ├── sop_00_meta_governance.md         # Auto-ajuste, orçamento de contexto e Matriz de Impacto
+│   │   ├── sop_01_daily_rituals.md           # Bom dia, Dump-to-Vault e Fechamento Noturno
+│   │   ├── sop_02_periodic_reviews.md        # Fechamento/Abertura semanal, mensal e rotação Hot -> Cold
+│   │   └── sop_03_vault_crud.md              # CRUD autônomo no Vault, Few-Shot Mirroring e Sparring
 │   ├── state/
-│   │   ├── memory_hot_palace.template.md # Palácio de memória quente (últimos 7 dias)
-│   │   ├── today_stream.template.md      # Gravador de voo diário (Buffer append-only)
-│   │   └── memory_cold_archive.template.md # Arquivo frio histórico particionado por ano
+│   │   ├── memory_hot_palace.template.md     # Save game ativo (curto prazo)
+│   │   ├── today_stream.template.md          # Gravador de voo diário (Event Bus)
+│   │   └── memory_cold_archive.template.md   # Arquivo frio histórico (longo prazo)
 │   └── subagents/
-│       ├── code_engineer.md           # Sub-agente especialista em Clean Arch, DDD e testes
-│       ├── vault_librarian.md         # Sub-agente guardião anti-entropia e triagem de inboxes
-│       └── vault_miner.md             # Sub-agente de pesquisa semântica profunda
-├── vault-template/                    # Kit Completo de Pastas e Templates para o Obsidian
-│   ├── Central/                       # Árvore mestre (Pessoal, Profissional, Study, Configs)
-│   │   ├── Configs/Templates/Class/   # Todas as 17 classes tipadas do Metadata Menu
-│   │   └── Configs/Templates/*.md     # Todos os templates de notas (Daily com DataviewJS, etc.)
-│   └── .obsidian/                     # Configurações pré-prontas de plugins recomendados
-└── scripts/
-    ├── createNotesSystem.js           # Gerador automático da estrutura de anos/meses/semanas
-    └── weather_collector.py           # Injetor gratuito de telemetria de clima via Open-Meteo
+│       ├── code_engineer.md                  # Engenharia de software isolada (Clean Arch / DDD)
+│       ├── vault_librarian.md                # Root Cleaner cognitivo e triagem de Inboxes
+│       └── vault_miner.md                    # Mineração semântica e busca histórica read-only
+└── vault-template/                           # Estrutura completa de Obsidian AI-First
+    ├── Central/Configs/Templates/            # 20 templates + 17 classes Metadata Menu + scripts
+    ├── Central/Pessoal/                      # Journal, Cycles, Targets Base, Thoughts
+    ├── Central/Profissional/                 # Ventures, Projetos e Documentos
+    ├── Central/Study/                        # Subjects, Cursos, Livros e Notas
+    └── .obsidian/                            # Plugins pré-configurados (Dataview, Templater, Metadata Menu)
 ```
 
 ---
 
-## ⚡ QUICKSTART EM 3 PASSOS
+## 📝 Diário do Fundador — Visão no MARK I
 
-### 1. Configure seu Obsidian Vault
-Copie a pasta `vault-template/` para o seu cofre do Obsidian e ative os plugins **Dataview**, **Templater** e **Metadata Menu** seguindo o [SETUP_GUIDE.md](SETUP_GUIDE.md).
-
-### 2. Importe a Skill do Agente
-Adicione a pasta `agent-skill/` no diretório de skills do seu agente de IA preferido (ex: `~/.agents/skills/personal-os` no Google Antigravity CLI ou Claude Code).
-
-### 3. Personalize seu Perfil Cognitivo
-Abra `agent-skill/resources/cognitive_profile_template.md`, preencha seu nome, suas metas atuais e como você gosta de ser chamado. Diga *"Bom dia"* para o agente e veja a mágica acontecer!
+> Desde criança, por causa do Homem de Ferro, eu sempre tive na cabeça a vontade de ter um **Jarvis de fato** — algo realmente meu, construído para mim, moldado ao jeito como a minha mente funciona. Durante anos isso parecia só ficção; agora, pela primeira vez, eu finalmente tenho as ferramentas e o poder técnico nas mãos para tirar essa ideia do papel de verdade.
+>
+> O **MARK I** é o primeiro tijolo concreto dessa jornada: provar no uso diário que um agente consegue viver dentro da estrutura do meu Obsidian, entender o meu contexto, manter tudo organizado sozinho e evoluir comigo.
+>
+> E construindo essa base na mão — editando arquivo Markdown, configurando perfil cognitivo, escrevendo SOP por SOP — já começa a nascer um pensamento forte aqui: no futuro, dá perfeitamente para padronizar cada bloco desse sistema em um **site ou aplicativo**, onde qualquer pessoa consiga montar e personalizar o próprio agente visualmente, escrevendo poucas linhas ou escolhendo templates em vez de mexer em arquivo na mão. Mas por enquanto o laboratório é aqui, no código cru, validando cada engrenagem na vida real antes de escalar.
 
 ---
 
-## 🛡️ LICENÇA
-Distribuído sob a licença MIT. Sinta-se livre para usar, customizar e expandir para a sua própria vida e projetos.
+## 🧭 A Estrela Norte (*The North Star*)
+*(Seção fixa e evolutiva presente em todos os MARKs)*
+
+O destino final do **T.Y.L.E.R** é se tornar um **Jarvis real**: um sistema pessoal vivo, contínuo e verdadeiramente inteligente, operando ao meu lado em todas as áreas da vida.
+
+Dentro dessa visão, **o Obsidian não é o quebra-cabeça inteiro — ele é apenas a primeira peça** (a camada inicial de interface e conhecimento em texto). Cada novo módulo que vai nascer nos próximos MARKs — banco de dados indexador, motor de BI e análise comportamental, sensores de inércia e rotina, **RAG profundo** sobre toda a minha história, memória de longo prazo e novas interfaces — está sendo pensado para ir se **desacoplando gradualmente** até formar um ecossistema maior, capaz de usar o Obsidian como uma de suas camadas ou operar de forma totalmente independente.
+
+---
+
+## 🚀 Como Rodar o MARK I Localmente
+
+1. **Clone a branch `mark-1`:**
+   ```bash
+   git clone -b mark-1 https://github.com/realgrando/tyler.git
+   ```
+2. **Prepare o Vault AI-First:** copie `vault-template/` para o seu cofre do Obsidian e ative **Dataview**, **Templater** e **Metadata Menu** seguindo o [SETUP_GUIDE.md](SETUP_GUIDE.md).
+3. **Instale a Skill & molde a personalidade:** copie `agent-skill/` para o diretório de skills do seu agente (Antigravity CLI, Claude Code, etc.), abra `resources/cognitive_profile_template.md`, configure quem você é e o tom/humor que quer no agente — e mande o seu primeiro *"Bom dia"*.
+
+---
+
+## 🛡️ Licença
+Distribuído sob a licença **MIT**. Sinta-se livre para estudar, customizar e construir a sua própria versão.

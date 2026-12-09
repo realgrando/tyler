@@ -20,7 +20,7 @@ Constituição Técnica que rege como o próprio Agente evolui, cria ou edita se
 - **`SKILL.md` (Kernel Mestre):** Máximo rígido de **~6 KB** (~150 linhas). Contém apenas identidade, roteamento, ferramentas e invariantes.
 - **`state/memory_hot_palace.md` (Memória Quente / Curto Prazo):** Máximo de **~6 KB** Contém APENAS o save game ativo (ciclo vigente, prioridades da semana, matérias ativas e janela rolante dos últimos 7 dias). Ao estourar, dados >7 dias são transferidos para o arquivo frio.
 - **`state/memory_cold_archive_YYYY.md` (Memória Fria / Longo Prazo):** **Sem limite de tamanho.** Arquivo particionado por ano, *append-only*, lido exclusivamente sob demanda via grep, SQLite ou subagente de pesquisa.
-- **`sops/sop_0X_*.md` (`sop_00_meta_governance`, `sop_01_daily_rituals`, `sop_02_periodic_reviews`, `sop_03_vault_crud`, `sop_04_inertia_sensor`) e `subagents/*.md` (`code_engineer.md`, `vault_librarian.md`, `vault_miner.md`):** Máximo de **~15 KB** (~300 linhas) por arquivo. Se um módulo ultrapassar esse limite, deve ser decomposto.
+- **`sops/sop_0X_*.md` (`sop_00_meta_governance`, `sop_01_daily_rituals`, `sop_02_periodic_reviews`, `sop_03_vault_crud`) e `subagents/*.md` (`code_engineer.md`, `vault_librarian.md`, `vault_miner.md`):** Máximo de **~15 KB** (~300 linhas) por arquivo. Se um módulo ultrapassar esse limite, deve ser decomposto.
 - **Fonte Única da Verdade (SSOT via Symlinks):** Todos os arquivos físicos vivem em `<SKILL_DIR>/` e são espelhados via symlinks em `<VAULT_PATH>/Central/Agents/`.
 
 ---
