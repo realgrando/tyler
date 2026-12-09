@@ -2,7 +2,7 @@
 
 > Motor próprio de BI e análise estatística no terminal cruzando sono, treino, tela, clima e foco.
 
-`branch: mark-4` · [main](https://github.com/realgrando/tyler) · [← mark-3](https://github.com/realgrando/tyler/tree/mark-3) · **mark-4** · [mark-5 →](https://github.com/realgrando/tyler/tree/mark-5) · [MIT](LICENSE)
+`branch: mark-4` · `30/10/2026` · [main](https://github.com/realgrando/tyler) · [← mark-3](https://github.com/realgrando/tyler/tree/mark-3) · **mark-4** · [mark-5 →](https://github.com/realgrando/tyler/tree/mark-5) · [MIT](LICENSE)
 
 ---
 
