@@ -1,48 +1,39 @@
-# T.Y.L.E.R — MARK II
+# T.Y.L.E.R — MARK III
 
-> Banco de dados local (SQLite WAL), Schema de Realidade com 80+ variáveis, Indexador Profundo e Auditoria Zero-Chute.
+> Biometeorologia automática via Open-Meteo injetando variáveis ambientais direto na Daily.
 
-`branch: mark-2` · [main](https://github.com/realgrando/tyler) · [← mark-1](https://github.com/realgrando/tyler/tree/mark-1) · **mark-2** · [mark-3 →](https://github.com/realgrando/tyler/tree/mark-3) · [MIT](LICENSE)
+`branch: mark-3` · [main](https://github.com/realgrando/tyler) · [← mark-2](https://github.com/realgrando/tyler/tree/mark-2) · **mark-3** · [mark-4 →](https://github.com/realgrando/tyler/tree/mark-4) · [MIT](LICENSE)
 
 ---
 
-## O que mudou (MARK II)
+## O que mudou (MARK III)
 
-No **MARK I** o Tyler já operava meu Obsidian inteiro via Markdown, mas logo bateu o primeiro gargalo real de escala: ler centenas de notas soltas para responder perguntas sobre semanas ou meses queimava contexto demais, e o schema simples da Daily capturava pouco da minha realidade. A ideia aqui foi virar o jogo na fundação de dados — criar um **schema rigoroso para coletar o máximo possível de variáveis reais do meu dia** (sono, fisiologia, execução, estudo, psicologia, hábitos e contexto) e indexar o cofre inteiro em **SQLite** para consultar tudo em milissegundos, preparando terreno para cruzar esses dados e extrair padrões reais na sequência.
+Se a meta iniciada no **MARK II** era coletar o máximo possível de sinais reais para descobrir o que derruba ou eleva energia, sono e foco, faltava uma camada invisível mas pesada: o **ambiente físico**. Variação brusca de pressão atmosférica, umidade seca, amplitude térmica e horas de luz solar mexem diretamente em letargia, pele, rinite e disposição — e preencher isso na mão todo dia seria inviável. No **MARK III** o Tyler ganhou coleta automática de biometeorologia rodando via Open-Meteo (sem API key) e escrevendo os 7 campos `env_*` direto no frontmatter da Daily.
 
 ---
 
 ## O que entra nesta versão
 
-```mermaid
-flowchart LR
-    V["Obsidian Vault (3.000+ .md)"] --> IDX["vault_deep_indexer.py"]
-    IDX --> GDB[("vault_deep_graph.sqlite")]
-    V --> AUD["telemetry_auditor.py"]
-    S["daily_yaml_schema.md (80+ campos)"] --> AUD
-    S --> SL["core/schema_loader.py"]
-    A["Tyler Agent"] --> DB["core/db.py (SQLite WAL)"]
-    DB --> MDB[("tyler_memory.db")]
-```
-
-- **Schema de Realidade (`agent-skill/resources/daily_yaml_schema.md`):** evoluiu do esqueleto inicial para **80+ campos estruturados em 7 domínios** (`env_`, `bio_`, `exec_`, `poly_`, `cog_`, `h_/bh_`, `ctx_`), governados pela **Lei da Humildade Epistêmica** em 3 camadas — ausência de queixa vira `null`, nunca chute otimista, e escalas `0–5` seguem calibração sóbria anti-inflação.
-- **Indexador Profundo (`scripts/vault_deep_indexer.py`):** varre todas as notas do Vault, extrai frontmatter YAML, tags, categorias, contagem de palavras e datas, gravando um índice SQLite local consultável em milissegundos.
-- **Memória Transacional SQLite WAL (`core/db.py` + `core/config.py`):** camada de persistência transacional para eventos do dia, handovers pendentes e estado operacional, reduzindo dependência de leitura linear de logs em texto.
-- **Auditor de Telemetria & Schema Loader (`scripts/telemetry_auditor.py` + `core/schema_loader.py`):** carrega definições diretamente dos templates do Obsidian, audita lacunas nos registros diários e gera relatórios objetivos de integridade.
+- **Coletor Biometeorológico (`scripts/weather_collector.py`):**
+  - Consulta previsão e histórico de 24h via Open-Meteo + qualidade do ar (`european_aqi`), configurável via `TYLER_LAT`, `TYLER_LON` e `TYLER_TIMEZONE`.
+  - Traduz código WMO + razão de insolação (`sunshine / daylight`) para o enum limpo (`sun | cloudy | rain | storm | fog`).
+  - Calcula `env_pressure_delta` (variação barométrica em hPa nas últimas 24h), `env_humidity_avg`, `env_temp_min`, `env_temp_max`, `env_aqi_pollen` e `env_daylight_h`.
+  - Injeta os valores direto no YAML da Daily ativa com `--inject <caminho_da_daily.md>` ou devolve JSON limpo com `--json`.
 
 ---
 
 ## Setup Local
 
 ```bash
-git clone -b mark-2 https://github.com/realgrando/tyler.git
-export TYLER_VAULT_PATH="$HOME/Documents/Obsidian Vault"
-python3 scripts/vault_deep_indexer.py
-python3 scripts/telemetry_auditor.py --days 7
+git clone -b mark-3 https://github.com/realgrando/tyler.git
+export TYLER_LAT="-23.5505"
+export TYLER_LON="-46.6333"
+python3 scripts/weather_collector.py --json
+python3 scripts/weather_collector.py --inject "/caminho/para/Daily.md"
 ```
 
 ---
 
 ## Próximos Passos
 
-Com o banco SQLite rodando e o schema de 80+ variáveis capturando a realidade de forma limpa, o próximo passo óbvio é parar de depender de preenchimento manual para variáveis exógenas que o computador já consegue buscar sozinho — começando pela coleta automática de clima, pressão atmosférica, umidade e luz solar via API no **MARK III**, antes de ligar o motor estatístico em cima dessa base inteira.
+Com a base de dados estruturada (MARK II) e as variáveis ambientais entrando sozinhas todo dia (MARK III), o cofre finalmente deixa de ser só arquivo de registro e acumula massa crítica real. O próximo salto no **MARK IV** é construir o motor de **BI e correlações estatísticas** no terminal para parar de analisar a própria rotina no achismo e deixar a matemática mostrar o que realmente puxa performance ou gera queda.

@@ -110,3 +110,8 @@ O usuário **NÃO precisa pedir manualmente para spawnar um subagente**. Quando 
 - **Indexação Profunda (`scripts/vault_deep_indexer.py`):** indexa milhares de notas Markdown em SQLite para consultas rápidas sem varrer o disco nota por nota.
 - **Memória Transacional SQLite WAL (`core/db.py`):** persiste eventos cronológicos, handovers e estado estruturado em `state/tyler_memory.db`.
 - **Auditoria de Telemetria (`scripts/telemetry_auditor.py` + `core/schema_loader.py`):** valida frontmatter, coerência de escalas e campos pendentes.
+
+---
+
+## BIOMETEOROLOGIA AUTOMÁTICA (MARK III)
+- **Coleta Exógena (`scripts/weather_collector.py`):** consulta a API Open-Meteo (sem chave paga) usando `TYLER_LAT`, `TYLER_LON` e `TYLER_TIMEZONE` e injeta automaticamente `env_weather`, `env_temp_min`, `env_temp_max`, `env_humidity_avg`, `env_pressure_delta`, `env_aqi_pollen` e `env_daylight_h` no frontmatter da Daily.
