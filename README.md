@@ -2,7 +2,7 @@
 
 > Integração direta com o Anki: criação de flashcards via terminal, métricas de retenção e guardião determinístico de estudo.
 
-`branch: mark-8` · [main](https://github.com/realgrando/tyler) · [← mark-7](https://github.com/realgrando/tyler/tree/mark-7) · **mark-8** · [mark-9 →](https://github.com/realgrando/tyler/tree/mark-9) · [MIT](LICENSE)
+`branch: mark-8` · `12/11/2026` · [main](https://github.com/realgrando/tyler) · [← mark-7](https://github.com/realgrando/tyler/tree/mark-7) · **mark-8** · [mark-9 →](https://github.com/realgrando/tyler/tree/mark-9) · [MIT](LICENSE)
 
 ---
 
