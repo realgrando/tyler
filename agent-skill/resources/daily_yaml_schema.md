@@ -15,7 +15,6 @@ Para erradicar a "Alucinação por Omissão Positiva" (assumir falsos positivos 
 
 - **CAMADA 1 (Auto-Fill Livre & Sessão Ativa):**
   - Metadados estruturais automáticos (`class`, `tags`, `date`, `day_of_week`, `season`, `day_type`).
-  - Telemetria meteorológica da API Open-Meteo (`env_*`).
   - Frentes objetivas executadas e auditadas diretamente na sessão ativa com o Agente (`exec_focus_areas`, `exec_work_mode`, `poly_domains`, `poly_modalities`, `poly_mode`, `poly_depth`, `ctx_entities`, logs de contexto `ctx_*`).
 
 - **CAMADA 2 (Escuta Estritamente Literal durante o dia):**
@@ -41,7 +40,7 @@ Para erradicar a "Alucinação por Omissão Positiva" (assumir falsos positivos 
 - **Métricas de Qualidade, Capacidade e Valência Positiva:** Escala estrita de **1 a 5** (1 = péssimo / mínimo / crítico; 3 = médio / neutro; 5 = excelente / ápice / dia de ouro).
 - **Métricas de Atrito, Sintoma e Carga Negativa:** Escala estrita de **0 a 5** (0 = ausência total / paz / zero sintoma; 1 = leve; 5 = severo / agudo / bloqueio total).
 - **Campos Booleanos:** `true` ou `false`.
-- **Campos Ambientais (`env_`):** 100% automatizados via API meteorológica (Open-Meteo).
+- **Campos Ambientais (`env_`):** opcionais no MARK I (preenchimento manual quando relevante; automação prevista para versões seguintes).
 
 - **Diretriz de Calibração Realista & Parcimônia nas Escalas (0 a 5):**
   - **Linha de Base Sóbria (Nota 3 como Padrão Funcional):** A nota 3 representa um dia normal, estável e produtivo dentro da média humana (trabalhou bem, apoiou-se em IA sem dominar tudo sozinho, cumpriu obrigações com competência funcional).
@@ -61,13 +60,13 @@ Para erradicar a "Alucinação por Omissão Positiva" (assumir falsos positivos 
 ---
 
 **1. AMBIENTE & EXÓGENO (`env_`)**
-- `env_weather: sun | cloudy | rain | storm | fog` (Enum: Condição climática via API).
-- `env_temp_min: Float` (Graus Celsius: Temperatura mínima do dia via API).
-- `env_temp_max: Float` (Graus Celsius: Temperatura máxima do dia via API. Delta térmico prevê rinite).
-- `env_humidity_avg: Integer` (0-100%: Umidade relativa média. Quedas <45% afetam barreira da pele).
-- `env_pressure_delta: Float` (hPa: Variação barométrica em 24h. Quedas bruscas prevêem letargia/enxaqueca).
-- `env_aqi_pollen: Integer` (Índice de alérgenos/qualidade do ar via API).
-- `env_daylight_h: Float` (Horas de luz solar entre nascer e pôr do sol via API).
+- `env_weather: sun | cloudy | rain | storm | fog` (Enum: Condição climática do dia).
+- `env_temp_min: Float` (Graus Celsius: Temperatura mínima do dia).
+- `env_temp_max: Float` (Graus Celsius: Temperatura máxima do dia).
+- `env_humidity_avg: Integer` (0-100%: Umidade relativa média).
+- `env_pressure_delta: Float` (hPa: Variação barométrica em 24h).
+- `env_aqi_pollen: Integer` (Índice de qualidade do ar / alérgenos).
+- `env_daylight_h: Float` (Horas de luz solar entre nascer e pôr do sol).
 - `env_work_alone: Boolean` (True = Trabalhou isolado no QG; False = Presença de outras pessoas/calls).
 - `env_social_exposure: 0-5` (Integer: 0 = Zero contato externo; 2 = Saída rápida/família; 5 = Multidão/ambiente ruidoso/evento).
 
