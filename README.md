@@ -2,7 +2,7 @@
 
 > Integração direta com Google Workspace pelo terminal: Calendar, Tasks, Gmail e Drive via OAuth local.
 
-`branch: mark-7` · [main](https://github.com/realgrando/tyler) · [← mark-6](https://github.com/realgrando/tyler/tree/mark-6) · **mark-7** · [mark-8 →](https://github.com/realgrando/tyler/tree/mark-8) · [MIT](LICENSE)
+`branch: mark-7` · `02/11/2026` · [main](https://github.com/realgrando/tyler) · [← mark-6](https://github.com/realgrando/tyler/tree/mark-6) · **mark-7** · [mark-8 →](https://github.com/realgrando/tyler/tree/mark-8) · [MIT](LICENSE)
 
 ---
 
