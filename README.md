@@ -8,7 +8,13 @@
 
 ## O que mudou (MARK II)
 
-Já descobriu como resolver o problema do gelo? ... No **MARK I** o Tyler já operava meu Obsidian inteiro via Markdown, mas logo bateu o primeiro gargalo real de escala: ler centenas de notas soltas para responder perguntas sobre semanas ou meses queimava contexto demais, e o schema simples da Daily capturava pouco da minha realidade. A ideia aqui foi virar o jogo na fundação de dados — criar um **schema rigoroso para coletar o máximo possível de variáveis reais do meu dia** (sono, fisiologia, execução, estudo, psicologia, hábitos e contexto) e indexar o cofre inteiro em **SQLite** para consultar tudo em milissegundos, preparando terreno para cruzar esses dados e extrair padrões reais na sequência.
+Já descobriu como resolver o problema do gelo? ... Definitivamente estou em hiperfoco e não durmo mais, tudo que eu sei fazer é pensar e desenvolver o Tyler.
+
+Utilizei o **MARK I** rodando de verdade durante uma semana e logo bati no primeiro gargalo real de escala: fazer o Obsidian de banco de dados não é nada performático. Ler centenas de notas soltas em Markdown toda vez que eu precisava cruzar semanas ou meses queimava contexto demais, e o schema simples da minha Daily capturava muito pouco da minha realidade. Nessa versão, alocamos um **indexador profundo e uma camada de memória em SQLite WAL** para transformar o cofre inteiro em uma base consultável em milissegundos.
+
+Junto com isso, redesenhamos do zero a forma de medir meus dias. Definimos **7 domínios estruturados** no frontmatter — `env_` (dados ambientais, ex: clima), `bio_` (dados biológicos, ex: sono), `exec_` (dados de execução, ex: foco), `poly_` (dados de estudo, ex: leitura), `cog_` (dados cognitivos, ex: clareza mental), `h_` / `bh_` (hábitos e comportamentos, ex: rotina) e `ctx_` (dados de contexto, ex: projetos) — chegando a **mais de 80 variáveis** que coleto todo dia, sem chute otimista. A partir daqui o Tyler deixa de só organizar notas e ganha o poder real da **telemetria**, preparando o terreno para cruzar minha vida inteira e extrair padrões que a olho nu passam batido.
+
+Estou motivado demais e vendo muito futuro nisso. O que estamos construindo aqui é definitivamente apenas um teste e só o começo — o potencial é enorme, e a cada versão um horizonte novo se abre pra mim.
 
 ---
 
