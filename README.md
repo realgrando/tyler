@@ -8,7 +8,7 @@
 
 ## O que mudou (MARK II)
 
-No **MARK I** o Tyler já operava meu Obsidian inteiro via Markdown, mas logo bateu o primeiro gargalo real de escala: ler centenas de notas soltas para responder perguntas sobre semanas ou meses queimava contexto demais, e o schema simples da Daily capturava pouco da minha realidade. A ideia aqui foi virar o jogo na fundação de dados — criar um **schema rigoroso para coletar o máximo possível de variáveis reais do meu dia** (sono, fisiologia, execução, estudo, psicologia, hábitos e contexto) e indexar o cofre inteiro em **SQLite** para consultar tudo em milissegundos, preparando terreno para cruzar esses dados e extrair padrões reais na sequência.
+Já descobriu como resolver o problema do gelo? ... No **MARK I** o Tyler já operava meu Obsidian inteiro via Markdown, mas logo bateu o primeiro gargalo real de escala: ler centenas de notas soltas para responder perguntas sobre semanas ou meses queimava contexto demais, e o schema simples da Daily capturava pouco da minha realidade. A ideia aqui foi virar o jogo na fundação de dados — criar um **schema rigoroso para coletar o máximo possível de variáveis reais do meu dia** (sono, fisiologia, execução, estudo, psicologia, hábitos e contexto) e indexar o cofre inteiro em **SQLite** para consultar tudo em milissegundos, preparando terreno para cruzar esses dados e extrair padrões reais na sequência.
 
 ---
 
