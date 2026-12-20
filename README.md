@@ -8,7 +8,7 @@
 
 ## O que mudou (MARK V)
 
-Um defeito clássico de qualquer sistema de metas e projetos é o **cemitério silencioso**: dezenas de notas marcadas como `in_progress` que na prática ninguém encosta há duas semanas. No **MARK V** implementei a **termodinâmica do cofre** — um motor cinético que calcula o decaimento térmico de cada entidade ativa com base no seu `inertia_ttl` (tempo máximo tolerado sem avanço real) e avisa automaticamente quando um projeto, estudo ou meta começou a esfriar ou congelar.
+Consegui, resolvi o problema do gelo. Um defeito clássico de qualquer sistema de metas e projetos é o **cemitério silencioso**: dezenas de notas marcadas como `in_progress` que na prática ninguém encosta há duas semanas. No **MARK V** implementei a **termodinâmica do cofre** — um motor cinético que calcula o decaimento térmico de cada entidade ativa com base no seu `inertia_ttl` (tempo máximo tolerado sem avanço real) e avisa automaticamente quando um projeto, estudo ou meta começou a esfriar ou congelar.
 
 ---
 
